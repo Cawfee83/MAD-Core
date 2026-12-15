@@ -15,14 +15,12 @@ public final class MadCore {
     public static final String MOD_ID = "mad_core";
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MOD_ID);
     public static final DeferredHolder<Item, Item> SPEED_UPGRADE = ITEMS.register("speed_upgrade", () -> new Item(new Item.Properties()));
-    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register(MOD_ID, () ->
-        CreativeModeTab.builder().title(Component.translatable("itemGroup.mad_core"))
-            .icon(() -> new ItemStack(SPEED_UPGRADE.get()))
-            .displayItems((parameters, output) -> output.accept(SPEED_UPGRADE.get())).build());
+    public static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MOD_ID);
+    public static final DeferredHolder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.Block> FOUNDATION = BLOCKS.register("corner_foundation", CornerFoundationBlock::new);
+    public static final DeferredHolder<Item, Item> FOUNDATION_ITEM = ITEMS.register("corner_foundation", () -> new net.minecraft.world.item.BlockItem(FOUNDATION.get(), new Item.Properties()));
     public MadCore(IEventBus bus) {
         ITEMS.register(bus);
-        TABS.register(bus);
+        BLOCKS.register(bus);
     }
     public static double workMultiplier(int upgrades) {
         return 1.0 + .5 * Math.max(0, Math.min(4, upgrades));
