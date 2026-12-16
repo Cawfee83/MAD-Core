@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mad_core"
-version="0.1.0"
+version="0.1.1"
 displayName="MAD: Core"
 authors="Cawfee83"
 description='''Shared infrastructure for the Modular Automated Design collection.'''
@@ -19,3 +19,6 @@ type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="mad_core.mixins.json"
