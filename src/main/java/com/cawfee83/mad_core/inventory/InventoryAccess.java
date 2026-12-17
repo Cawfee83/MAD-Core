@@ -4,9 +4,9 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 /** Low-level server inventory access. Callers must establish ownership and logical inventory identity. */
 public final class InventoryAccess {
@@ -15,7 +15,8 @@ public final class InventoryAccess {
     /** Resolve live, unsided capability without loading a chunk. Do not retain across ticks. */
     public static Optional<IItemHandler> resolve(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return Optional.empty();
-        return Optional.ofNullable(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null));
+        var entity = level.getBlockEntity(pos);
+        return entity == null ? Optional.empty() : entity.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve();
     }
 
     /** Returns the unaccepted remainder; never modifies the caller's input stack. */

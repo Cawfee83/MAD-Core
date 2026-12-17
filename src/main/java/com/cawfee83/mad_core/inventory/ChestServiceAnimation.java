@@ -10,9 +10,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.TickEvent;
 
 /** Visual chest service appointments, separate from live inventory transfers.
  * Uses vanilla lid block events, without fake viewers or trapped-chest signals. */
@@ -62,7 +62,7 @@ public final class ChestServiceAnimation {
         }
         // Vanilla viewers own the lid if a player already has the chest open.
         if(halves.stream().anyMatch(h->ChestBlockEntity.getOpenCount(level,h.pos())>0))return true;
-        BlockPos key=halves.getFirst().pos();
+        BlockPos key=halves.get(0).pos();
         Map<BlockPos,Visit> visits=ACTIVE.computeIfAbsent(level,l->new HashMap<>());
         Visit previous=visits.put(key,new Visit(List.copyOf(halves),level.getGameTime()+OPEN_TICKS));
         if(previous==null||previous.halves().stream().anyMatch(h->!same(level,h))){
@@ -72,8 +72,9 @@ public final class ChestServiceAnimation {
         return true;
     }
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if(!(event.getLevel() instanceof ServerLevel level))return;
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if(event.phase != TickEvent.Phase.END)return;
+        if(!(event.level instanceof ServerLevel level))return;
         Map<BlockPos,Visit> visits=ACTIVE.get(level);
         if(visits==null)return;
         for(var iterator=visits.entrySet().iterator();iterator.hasNext();){

@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[43,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mad_core"
@@ -8,17 +8,14 @@ displayName="MAD: Core"
 authors="Cawfee83"
 description='''Shared infrastructure for the Modular Automated Design collection.'''
 [[dependencies.mad_core]]
-modId="neoforge"
-type="required"
-versionRange="[21.1,21.2)"
+modId="forge"
+mandatory=true
+versionRange="[43.5.0,44)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.mad_core]]
 modId="minecraft"
-type="required"
-versionRange="[1.21.1,1.21.2)"
+mandatory=true
+versionRange="[1.19.2]"
 ordering="NONE"
 side="BOTH"
-
-[[mixins]]
-config="mad_core.mixins.json"

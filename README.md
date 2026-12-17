@@ -1,9 +1,7 @@
-# MAD: Core
+# MAD Core 0.1.3 for Forge
 
-Shared infrastructure for Modular Automated Design. Go MAD with Minecraft.
+Shared inventory discovery, ownership, chest animation, survey movement, foundations and upgrades for Minecraft 1.19.2 and Forge 43.5.0. Requires Java 17. Core can run independently.
 
-Target: Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Initial foundation only; no Mining or Farming dependency yet.
+Run `.\gradlew.bat build` here to create the distribution and named development jars. Use `.\Build-Forge.ps1` to build the sibling Farming and Mining branches in order.
 
-Build with Gradle 8.8 (`gradle build`). A Gradle wrapper can be copied from MAD-Mining locally, including its binary wrapper JAR.
-
-Inventory discovery policy belongs to each consuming mod; Core provides capability-based inventory access. Future work: logical double-chest identity, safe ownership and discovery, transfer tests, shared foundations and upgrades. Do not migrate registered legacy blocks without save compatibility testing.
+See [the Forge workflow](FORGE.md) for exact baselines, loader differences, GameTest profiles, compatibility limits and the manual acceptance checklist.

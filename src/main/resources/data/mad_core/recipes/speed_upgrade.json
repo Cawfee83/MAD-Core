@@ -21,7 +21,7 @@
     }
   },
   "result": {
-    "id": "mad_core:speed_upgrade",
+    "item": "mad_core:speed_upgrade",
     "count": 1
   }
 }
