@@ -34,17 +34,8 @@ public final class MadCore {
         ENCASED_CABLE_BE=BLOCK_ENTITIES.register("encased_cable",()->BlockEntityType.Builder.of(EncasedCableEntity::new,ENCASED_CABLE.get()).build(null));
     }
     public MadCore(IEventBus bus) {
-        for (String old : java.util.List.of("refinedagriculture", "mad_mining")) {
-            ITEMS.addAlias(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(old,"network_dowsing_rod"), NETWORK_DOWSING_ROD.getId());
-        }
         if (net.neoforged.fml.ModList.get().isLoaded("refinedstorage")) {
             registerEncasedCable();
-            for (String old : java.util.List.of("refinedagriculture", "mad_mining")) {
-                var key = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(old,"encased_cable");
-                BLOCKS.addAlias(key, ENCASED_CABLE.getId());
-                ITEMS.addAlias(key, ENCASED_CABLE_ITEM.getId());
-                BLOCK_ENTITIES.addAlias(key, ENCASED_CABLE_BE.getId());
-            }
             bus.addListener(RsBridge::registerCapabilities);
         }
         BLOCK_ENTITIES.register(bus);
