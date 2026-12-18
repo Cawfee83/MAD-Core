@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shapeless","conditions":[{"type":"forge:mod_loaded","modid":"refinedstorage"}],"ingredients":[{"item":"refinedstorage:cable"},{"item":"minecraft:light_blue_stained_glass"}],"result":{"item":"mad_core:encased_cable","count":1}}

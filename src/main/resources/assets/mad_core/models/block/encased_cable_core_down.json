@@ -1,0 +1,1 @@
+{"render_type":"minecraft:translucent","ambientocclusion":false,"textures":{"glass":"minecraft:block/light_blue_stained_glass","particle":"minecraft:block/light_blue_stained_glass"},"elements":[{"from":[4.06,4.06,4.06],"to":[11.94,11.94,11.94],"faces":{"down":{"texture":"#glass"}}}]}

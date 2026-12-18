@@ -55,3 +55,11 @@ tasks.register('devJar', Jar) {
     manifest.attributes('MixinConfigs': 'mad_core.mixins.json')
 }
 tasks.named('build') { dependsOn 'devJar' }
+
+repositories {
+    maven { url = "https://cursemaven.com"; content { includeGroup "curse.maven" } }
+}
+dependencies {
+    compileOnly fg.deobf('curse.maven:refined-storage-243076:4861827')
+    if (!project.hasProperty('withoutRS')) runtimeOnly fg.deobf('curse.maven:refined-storage-243076:4861827')
+}
