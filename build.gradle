@@ -15,3 +15,22 @@ neoForge {
     mods { "${mod_id}" { sourceSet sourceSets.main } }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'Refined Storage GitHub releases'
+                url = 'https://github.com/refinedmods/refinedstorage2/releases/download'
+                patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule('com.refinedmods.release', 'refinedstorage-neoforge') }
+    }
+}
+dependencies {
+    def refinedStorage = "com.refinedmods.release:refinedstorage-neoforge:${rs_version}"
+    compileOnly refinedStorage
+    if (!project.hasProperty('withoutRS')) runtimeOnly refinedStorage
+}

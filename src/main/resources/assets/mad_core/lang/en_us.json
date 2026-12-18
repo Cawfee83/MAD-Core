@@ -1,4 +1,1 @@
-{
-  "item.mad_core.speed_upgrade": "MAD Speed Upgrade",
-  "block.mad_core.corner_foundation": "Corner Foundation"
-}
+{"item.mad_core.speed_upgrade":"MAD Speed Upgrade","block.mad_core.corner_foundation":"Corner Foundation","item.mad_core.network_dowsing_rod":"Network Dowsing Rod","tooltip.mad_core.network_dowsing_rod":"Hold right-click in main hand to locate nearby network blocks (10-block radius).","block.mad_core.encased_cable":"Encased Cable"}

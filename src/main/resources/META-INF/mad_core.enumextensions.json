@@ -1,0 +1,1 @@
+{"entries":[{"enum":"net/minecraft/client/model/HumanoidModel$ArmPose","name":"MAD_CORE_DOWSING_ROD","constructor":"(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V","parameters":{"class":"com/cawfee83/mad_core/client/DowsingRodVisuals$EnumParams","field":"SURVEY_POSE"}}]}

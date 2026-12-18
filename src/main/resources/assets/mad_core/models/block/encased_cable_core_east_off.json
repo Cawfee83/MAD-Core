@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":false,"textures":{"strip":"mad_core:block/encased_cable_strip_off","particle":"mad_core:block/encased_cable_strip_off"},"elements":[{"from":[11.82,4.65,7.54],"to":[12,11.35,8.46],"faces":{"east":{"texture":"#strip","uv":[5,5,11,11]}}}]}
