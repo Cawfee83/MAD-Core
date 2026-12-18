@@ -60,7 +60,7 @@ public final class NetworkDowsingRod {
         if(id==null)return null;
         String p=id.getPath();
         String ns=id.getNamespace();
-        if(p.equals("encased_cable")&&(ns.equals(MadCore.MOD_ID)||ns.equals("refinedagriculture")||ns.equals("mad_mining")))return CABLE;
+        if(p.equals("encased_cable")&&(ns.equals(MadCore.MOD_ID)||ns.equals("refinedagriculture")||ns.equals("mad_farming")||ns.equals("mad_mining")))return CABLE;
         if(id.getNamespace().equals("refinedstorage")){
             for (DyeColor dye : DyeColor.values()) {
                 String prefix = dye.getName() + "_";
