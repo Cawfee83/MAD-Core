@@ -1,17 +1,18 @@
 package com.cawfee83.mad_core.mixin;
 
 import com.cawfee83.mad_core.SurveyRod;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
 
-/** One shared movement hook for all MAD surveying items. */
 @Mixin(LocalPlayer.class)
 public abstract class DowsingRodMovementMixin {
-    @ModifyConstant(method="aiStep",constant=@Constant(floatValue=0.2F),require=1)
-    private float mad_core$normalSurveyMovement(float original) {
-        LocalPlayer player=(LocalPlayer)(Object)this;
-        return player.isUsingItem() && player.getUseItem().getItem() instanceof SurveyRod ? 1.0F : original;
+    // Only skip the item-use slowdown branch. Leave both multipliers to other mods.
+    @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z", ordinal = 0))
+    private boolean mad_core$applyItemSlowdown(boolean usingItem) {
+        LocalPlayer player = (LocalPlayer) (Object) this;
+        return usingItem && !(player.getUseItem().getItem() instanceof SurveyRod);
     }
 }
