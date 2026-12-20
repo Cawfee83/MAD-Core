@@ -2,20 +2,22 @@
 
 ## Resume here
 
-**0.1.9 — Share mailbox alignment and facing across workers.** Player reported couriers catching on the side like Gary. Core 0.1.9 MailboxAccess resolves the envelope-side tile, centers the worker and faces the slot throughout interaction. Farming 0.7.26 retains local routing and Logistics 0.1.22 keeps segmented travel, sighting and claims. A blocked front prevents transfer. Use all three together in Neo Testing. Targeted Java compile with cached dependencies and stubs, four-direction geometry checks and Farming syntax parse passed. Full build and gameplay pending. Test Gary and courier collection and delivery from behind, with front blocked and after clearing it.
+**Core 0.1.9** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
 
-Player liked the kit UI, requested a Close button, reported Survival harvesting and used /fill on the old hall. Exact teardown blocker unknown. Close now uses normal screen close, retaining deposits. Next test the new Close button and switch to Survival to try harvesting a wall, lantern, door and bed while verifying player chests remain removable. Use Creative for construction and sneak twice with an empty hand for teardown. Keep test builds out of Releases. Provide one concise complete PowerShell block with backup.
+**Next session — verify Gary's pickup in Neo Testing.** Check for Core 0.1.9, Farming 0.7.30 and Logistics 0.1.27. In MAD Workshop select only missing or outdated modules. The player identified outdated Farming after seeing one stack collected per visit. Installation of the fix and the retest are unconfirmed. With Gary empty-handed and chest space available, fill all six Incoming slots including a tool. Expect one visit and a chest deposit. Approved inputs alone can go straight to vats.
 
-**Creative pilot implemented.** Next, test the saved plan in game with Core 0.1.8 and Logistics 0.1.4. Core's construction package provides the material ledger, menu and screen. Logistics owns the recipe, plan, checks and block changes. Keep the 5×5 controller and three foundations. Enter saves the chosen design's position and rotation and closes the hologram. Reposition retains deposits, Esc keeps the old plan, Cancel refunds and Build is explicit. Charge different amounts per design, with more for larger buildings. No separate kit item. See Logistics for test details.
+## MAD Workshop • Windows
 
-Java 21 direct compilation of the new Core classes and Logistics plus isolated HallCheck passed against NeoForge 21.1.268. Full Gradle build blocked here by uncached NeoForm runtime. No in-game test yet.
+For updates, give the player the **mod checkboxes, destination and one focused test**. Skip PowerShell unless requested or needed for troubleshooting. Default to **Neo Testing** only. Local means Neo Play. Release is for explicit release preparation. Check the installed version columns before diagnosing a missed update. Keep backups outside mods.
 
- The shared construction kit and protection work comes before courier AI. Pilot in [MAD-Logistics main](https://github.com/Cawfee83/MAD-Logistics/blob/main/HANDOFF.md) at warehouse 0.1.4. Reference MAD-Mining on `feature/snow-layer-placement`, under `src/main/java/com/cawfee83/mad_mining/` in `client/LiftCrateScreen.java`, `LiftCrateMenu.java` and `MineLiftKit.java`. Keep the elevator itself unchanged. Test that included equipment such as the starter backpack cannot be harvested and regenerated through repeated builds.
+MAD Workshop is a standalone Java 21 desktop app delivered as MAD-Workshop.zip. Its JAR stays outside mods. Git sync uses configured branches, with Mining and Utilities following the local checkout by default. Launch test save optionally installs a Testing-only helper for MAD_Testing. Workshop passed simulated install and rollback checks. Windows operation and the launch helper remain unconfirmed.
 
-The player still saw gaps in Neo Testing and suspects the installed Core jar predates the fix. Verify which build is installed before changing geometry again. Use Git pull and local PowerShell builds, no jar downloads. Keep the foundation fix separate from new kit development in history.
+## Shared code
 
-- Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.8. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
-- Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
+- MailboxAccess supplies the envelope-side tile, centering and facing used by Farming and Logistics. Four-direction checks and targeted compilation passed. Test a blocked front, then clear it and approach from behind. Courier queueing belongs in Logistics.
+- The player approved the warehouse appearance and kit. Close preserves contributions. The previous Survival harvesting report and legacy dismantling need regression checks. Keep controller power access layout-specific. The warehouse controller moved up one block, leaving air underneath.
+- The warehouse is the pilot. Use Mining's LiftCrateScreen, LiftCrateMenu and MineLiftKit as references. Preserve the existing 5×5 foundation trigger and keep elevator refunds separate.
+- Foundation checkpoint `b7cdc40` addresses terrain gaps. Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
 
 ## Prefab construction • pilot in testing
 
@@ -34,7 +36,6 @@ Core owns shared infrastructure such as corner foundations, the dowsing rod and 
 - Be direct, warm and conversational. A little humor fits. Explain mechanics in plain language using what the player sees. When asked why something happened, trace the actual behavior before guessing or changing it.
 - Treat brainstorming as design discussion. When asked for concepts, stay at that stage. Generate images only on explicit request. Once the direction is approved, take initiative on details and deliver a meaningful, testable milestone. Ask only when a decision affects the result and existing work doesn't answer it.
 - Review the screenshots, previous decisions and related implementations first. If the user says “like the others,” find the working example. Don't make them teach the same behavior again.
-- Keep the testing loop simple. Give one copyable PowerShell block when needed, with verified branch, dependencies and filenames. Stop on errors, back up outside the mods folder, and replace only the intended module after a successful build. Explain where backups land. Distinguish isolated checks, builds and actual gameplay.
 - Preserve what the user already likes. A request to fix the direction of an animation shouldn't change movement, timing or balance. Treat existing worlds and player-built structures as valuable.
 
 ## MAD design preferences
