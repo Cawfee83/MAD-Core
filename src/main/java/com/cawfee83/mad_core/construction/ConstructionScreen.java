@@ -1,0 +1,95 @@
+package com.cawfee83.mad_core.construction;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import static com.cawfee83.mad_core.construction.ConstructionMenu.*;
+
+public class ConstructionScreen<T extends ConstructionMenu> extends AbstractContainerScreen<T> {
+    private static final int GOLD = 0xffe5bd83, GREEN = 0xff91c89e, TEXT = 0xffdfd2bf;
+    private Button move, cancel, build;
+
+    public ConstructionScreen(T menu, Inventory inv, Component title) {
+        super(menu, inv, title);
+        imageWidth = 250;
+        imageHeight = menu.inventoryY + 82;
+    }
+    private void send(int action) {
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+    }
+    private Button button(String label, int x, int width, int action) {
+        return addRenderableWidget(Button.builder(Component.literal(label), b -> send(action))
+            .bounds(leftPos + x, topPos + menu.inventoryY - 26, width, 18).build());
+    }
+    @Override protected void init() {
+        super.init();
+        move = button("Reposition", 7, 73, MOVE);
+        cancel = button("Cancel Construction", 83, 116, CANCEL);
+        build = button("Build", 202, 41, BUILD);
+    }
+    private int x(int i) {
+        int columns = Math.min(6, menu.materials.size() - i / 6 * 6);
+        return leftPos + 116 + i % 6 * 40 - (columns - 1) * 20;
+    }
+    private int y(int i) { return topPos + 34 + i / 6 * 36; }
+    private int hovered(double mx, double my) {
+        for (int i = 0; i < menu.materials.size(); i++)
+            if (mx >= x(i) && mx < x(i)+18 && my >= y(i) && my < y(i)+18) return i;
+        return -1;
+    }
+    @Override public boolean mouseClicked(double mx, double my, int button) {
+        int i = hovered(mx, my);
+        if (i < 0 || button > 1) return super.mouseClicked(mx, my, button);
+        if (menu.status() != Status.REFUND) send(DEPOSIT + 2 * i + button);
+        return true;
+    }
+    private void slot(GuiGraphics g, int x, int y, boolean done) {
+        g.fill(x,y,x+18,y+18,done ? GREEN : 0xff685747);
+        g.fill(x+1,y+1,x+17,y+17,done ? 0xff304738 : 0xff332b24);
+    }
+    @Override protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
+        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff715a42);
+        g.fill(leftPos+1,topPos+1,leftPos+imageWidth-1,topPos+imageHeight-1,0xff211d19);
+        for (var s : menu.slots) slot(g,leftPos+s.x-1,topPos+s.y-1,false);
+        for (int i = 0; i < menu.materials.size(); i++) {
+            var mat = menu.materials.get(i);
+            int x = x(i), y = y(i), n = menu.count(i);
+            boolean done = n >= mat.required();
+            slot(g,x,y,done);
+            g.renderFakeItem(new ItemStack(mat.icon()),x+1,y+1);
+            if (n == 0) g.fill(x+1,y+1,x+17,y+17,0x88000000);
+            g.drawCenteredString(font,n+"/"+mat.required(),x+9,y+21,done ? GREEN : GOLD);
+        }
+    }
+    @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
+        g.drawString(font,title,8,7,GOLD,false);
+        String label = switch (menu.status()) {
+            case CHECKING -> "Checking site…";
+            case CLEAR -> menu.ready() ? "Ready for construction" : "Site clear • Waiting for materials";
+            case BLOCKED -> "Site obstructed or unavailable";
+            case FOUNDATION -> "Restore the 5×5 foundations";
+            case REFUND -> "Refund pending • Make inventory space";
+        };
+        g.drawString(font,label,8,20,menu.ready() ? GREEN : GOLD,false);
+        g.drawString(font,menu.status() == Status.REFUND ? "Collect remaining materials below" :
+            "Refunded on cancellation or demolition",8,menu.inventoryY-39,TEXT,false);
+    }
+    @Override public void render(GuiGraphics g, int mx, int my, float partial) {
+        boolean refund = menu.status() == Status.REFUND;
+        boolean free = menu.getCarried().isEmpty();
+        move.active = free && !refund && menu.status() != Status.FOUNDATION;
+        cancel.active = free;
+        cancel.setMessage(Component.literal(refund ? "Collect Refund" : "Cancel Construction"));
+        build.active = free && menu.ready();
+        super.render(g,mx,my,partial);
+        int i = hovered(mx,my);
+        if (i >= 0) {
+            var mat = menu.materials.get(i);
+            String detail = refund ? menu.count(i)+" to collect" : (mat.required()-menu.count(i))+" needed";
+            g.renderTooltip(font,Component.literal(mat.name()+" • "+detail),mx,my);
+        } else renderTooltip(g,mx,my);
+    }
+}

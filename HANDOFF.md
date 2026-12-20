@@ -2,16 +2,20 @@
 
 ## Resume here
 
-**Start here next session.** The shared construction kit and protection work comes before courier AI. Pilot in [MAD-Logistics main](https://github.com/Cawfee83/MAD-Logistics/blob/main/HANDOFF.md) at warehouse 0.1.2. Reference MAD-Mining on `feature/snow-layer-placement`, under `src/main/java/com/cawfee83/mad_mining/` in `client/LiftCrateScreen.java`, `LiftCrateMenu.java` and `MineLiftKit.java`. Keep the elevator itself unchanged. Test that included equipment such as the starter backpack cannot be harvested and regenerated through repeated builds.
+**Creative pilot implemented.** Next, test the saved plan in game with Core 0.1.7 and Logistics 0.1.3. Core's construction package provides the material ledger, menu and screen. Logistics owns the recipe, plan, checks and block changes. Keep the 5×5 controller and three foundations. Enter saves the chosen design's position and rotation and closes the hologram. Reposition retains deposits, Esc keeps the old plan, Cancel refunds and Build is explicit. Charge different amounts per design, with more for larger buildings. No separate kit item. See Logistics for test details.
+
+Java 21 direct compilation of the new Core classes and Logistics plus isolated HallCheck passed against NeoForge 21.1.268. Full Gradle build blocked here by uncached NeoForm runtime. No in-game test yet.
+
+ The shared construction kit and protection work comes before courier AI. Pilot in [MAD-Logistics main](https://github.com/Cawfee83/MAD-Logistics/blob/main/HANDOFF.md) at warehouse 0.1.3. Reference MAD-Mining on `feature/snow-layer-placement`, under `src/main/java/com/cawfee83/mad_mining/` in `client/LiftCrateScreen.java`, `LiftCrateMenu.java` and `MineLiftKit.java`. Keep the elevator itself unchanged. Test that included equipment such as the starter backpack cannot be harvested and regenerated through repeated builds.
 
 The player still saw gaps in Neo Testing and suspects the installed Core jar predates the fix. Verify which build is installed before changing geometry again. Use Git pull and local PowerShell builds, no jar downloads. Keep the foundation fix separate from new kit development in history.
 
-- Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.6. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
+- Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.7. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
 - Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
 
-## Prefab construction • design agreed, implementation pending
+## Prefab construction • pilot in testing
 
-- Next action — prototype the shared kit in Core against the Logistics warehouse. Keep existing worlds and placement rules intact while testing. Confirm coverage of classic small builds before changing those.
+- Test the warehouse pilot before rolling out elsewhere. Keep existing worlds and placement rules intact while testing. Confirm coverage of classic small builds before changing those.
 - Match Mining's LiftCrateScreen and LiftCrateMenu. Keep the brown/gold panel, dim material previews, deposited/required counts, green completed slots, remaining-count tooltips and inventory below. Use a second row when needed. Replace shaft depth with foundation/site readiness. Left-click deposits up to the outstanding amount, right-click deposits one, Shift-click routes matching inventory stacks. No shaped grid.
 - Each prefab gets a manageable list of basics, including interchangeable wood where appropriate. Avoid demanding every decorative or rare block. Costs still need tuning. Show refund terms instead of the elevator's permanent-deposit warning.
 - Persist actual contributed stacks with their variants and components. Allow cancellation before construction. On demolition return those stacks once through the controller and require collection before pickup. Never mint refunds for free or legacy builds. Test mixed materials, reloads, full inventories and simultaneous access.
