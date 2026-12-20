@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Start here next session.** The shared construction kit and protection work comes before courier AI. Pilot in [MAD-Logistics main](https://github.com/Cawfee83/MAD-Logistics/blob/main/HANDOFF.md) at warehouse 0.1.2. Reference MAD-Mining on `feature/snow-layer-placement`, under `src/main/java/com/cawfee83/mad_mining/` in `client/LiftCrateScreen.java`, `LiftCrateMenu.java` and `MineLiftKit.java`. Keep the elevator itself unchanged. Test that included equipment such as the starter backpack cannot be harvested and regenerated through repeated builds.
+
+The player still saw gaps in Neo Testing and suspects the installed Core jar predates the fix. Verify which build is installed before changing geometry again. Use Git pull and local PowerShell builds, no jar downloads. Keep the foundation fix separate from new kit development in history.
+
 - Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.6. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
 - Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
 
