@@ -1,0 +1,25 @@
+# MAD Core live handoff
+
+## Resume here
+
+- Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.6. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
+- Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
+
+## Decisions worth keeping
+
+Core owns shared infrastructure such as corner foundations, the dowsing rod and encased cable. Keep shared items consistent across modules and avoid duplicates in creative tabs. Consider existing IDs, saved settings, zones and upgrades before changing shared behavior. Check Farming and Mining consumers when modifying an API. Keep Forge 1.19.2 and NeoForge 1.21.1 work distinct.
+
+## How we work together
+
+- Be direct, warm and conversational. A little humor fits. Explain mechanics in plain language using what the player sees. When asked why something happened, trace the actual behavior before guessing or changing it.
+- Treat brainstorming as design discussion. When asked for concepts, stay at that stage. Generate images only on explicit request. Once the direction is approved, take initiative on details and deliver a meaningful, testable milestone. Ask only when a decision affects the result and existing work doesn't answer it.
+- Review the screenshots, previous decisions and related implementations first. If the user says “like the others,” find the working example. Don't make them teach the same behavior again.
+- Keep the testing loop simple. Give one copyable PowerShell block when needed, with verified branch, dependencies and filenames. Stop on errors, back up outside the mods folder, and replace only the intended module after a successful build. Explain where backups land. Distinguish isolated checks, builds and actual gameplay.
+- Preserve what the user already likes. A request to fix the direction of an animation shouldn't change movement, timing or balance. Treat existing worlds and player-built structures as valuable.
+
+## MAD design preferences
+
+- Use the established family of controller faces, tabs, upgrade slots, icons, labels, tooltips and interactions. Check a sibling controller before designing a new one. Keep settings relevant and defaults useful.
+- Make work understandable from across the yard. Workers face the object, reach the right part and take long enough to see what happened. Align the animation, visible contents and actual transfer. Check clearance and sight lines from player height.
+- Favor practical mechanisms, restrained materials and small functional details. Use vanilla items where they fit. Introduce custom parts when they earn their place. Keep manual interaction convenient alongside automation.
+- Automate repetitive errands. Batch trips, account for stack limits and different outputs, respect stock reserves, and let workers continue useful tasks when one input is unavailable.
