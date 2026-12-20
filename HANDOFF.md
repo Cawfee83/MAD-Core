@@ -4,13 +4,15 @@
 
 **Core 0.1.9** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
 
-**Next session — verify Gary's pickup in Neo Testing.** Check for Core 0.1.9, Farming 0.7.30 and Logistics 0.1.27. In MAD Workshop select only missing or outdated modules. The player identified outdated Farming after seeing one stack collected per visit. Installation of the fix and the retest are unconfirmed. With Gary empty-handed and chest space available, fill all six Incoming slots including a tool. Expect one visit and a chest deposit. Approved inputs alone can go straight to vats.
+**Confirmed in game.** Gary empties the whole mailbox in one visit. Two couriers worked together on a delivery.
+
+**Next check in Neo Testing.** Watch a third visitor approach a busy mailbox. Verify the workers take turns at the envelope and resume their routes without getting stuck.
 
 ## MAD Workshop • Windows
 
 For updates, give the player the **mod checkboxes, destination and one focused test**. Skip PowerShell unless requested or needed for troubleshooting. Default to **Neo Testing** only. Local means Neo Play. Release is for explicit release preparation. Check the installed version columns before diagnosing a missed update. Keep backups outside mods.
 
-MAD Workshop is a standalone Java 21 desktop app delivered as MAD-Workshop.zip. Its JAR stays outside mods. Git sync uses configured branches, with Mining and Utilities following the local checkout by default. Launch test save optionally installs a Testing-only helper for MAD_Testing. Workshop passed simulated install and rollback checks. Windows operation and the launch helper remain unconfirmed.
+MAD Workshop is a standalone Java 21 desktop app delivered as MAD-Workshop.zip. Its JAR stays outside mods. Git sync uses configured branches, with Mining and Utilities following the local checkout by default. Launch test save optionally installs a Testing-only helper for MAD_Testing. Workshop passed simulated install and rollback checks. The player confirmed Workshop 1.1 works on Windows and MAD_Testing loads automatically after clicking Play in CurseForge.
 
 ## Shared code
 
