@@ -5,6 +5,14 @@
 - Cawfee83/MAD-Core on `fix/corner-foundation-occlusion`, NeoForge 1.21.1, version 0.1.6. Gameplay checkpoint `b7cdc40` addresses visible terrain gaps beside recessed foundations. Main at checkpoint was `a4eba72`. No merge or release implied.
 - Next regression check when touching foundations — place one flush with terrain and inspect all four sides from an angle. Keep the recessed look and ensure adjacent terrain remains visible. No dedicated regression test recorded here.
 
+## Prefab construction • design agreed, implementation pending
+
+- Next action — prototype the shared kit in Core against the Logistics warehouse. Keep existing worlds and placement rules intact while testing. Confirm coverage of classic small builds before changing those.
+- Match Mining's LiftCrateScreen and LiftCrateMenu. Keep the brown/gold panel, dim material previews, deposited/required counts, green completed slots, remaining-count tooltips and inventory below. Use a second row when needed. Replace shaft depth with foundation/site readiness. Left-click deposits up to the outstanding amount, right-click deposits one, Shift-click routes matching inventory stacks. No shaped grid.
+- Each prefab gets a manageable list of basics, including interchangeable wood where appropriate. Avoid demanding every decorative or rare block. Costs still need tuning. Show refund terms instead of the elevator's permanent-deposit warning.
+- Persist actual contributed stacks with their variants and components. Allow cancellation before construction. On demolition return those stacks once through the controller and require collection before pickup. Never mint refunds for free or legacy builds. Test mixed materials, reloads, full inventories and simultaneous access.
+- Before enabling Survival, protect generated parts and decorations from harvesting, including frames and displayed items. Track only generated parts. Preserve player storage, additions and normal interactions. Missing fixtures must never strand demolition. Provide accessible redstone and Refined Storage connections. Include item frames in the Composter and Warehouse design pass.
+
 ## Decisions worth keeping
 
 Core owns shared infrastructure such as corner foundations, the dowsing rod and encased cable. Keep shared items consistent across modules and avoid duplicates in creative tabs. Consider existing IDs, saved settings, zones and upgrades before changing shared behavior. Check Farming and Mining consumers when modifying an API. Keep Forge 1.19.2 and NeoForge 1.21.1 work distinct.
