@@ -26,6 +26,8 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
     }
     @Override protected void init() {
         super.init();
+        addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
+            .bounds(leftPos + 204, topPos + 3, 40, 15).build());
         move = button("Reposition", 7, 73, MOVE);
         cancel = button("Cancel Construction", 83, 116, CANCEL);
         build = button("Build", 202, 41, BUILD);
