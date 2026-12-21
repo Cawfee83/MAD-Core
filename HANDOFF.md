@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**In progress.** Shared courier-style view-only worker inventory across Core, Farming and Mining. Logistics will keep couriers clear of empty rack bays. Player reports Farming 0.7.43 and Logistics 0.1.38 look good.
+
 **Core 0.1.9** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
 
 **Confirmed in game.** Gary empties the whole mailbox in one visit. Two couriers worked together on a delivery.
