@@ -2,15 +2,17 @@
 
 ## Resume here
 
-**Next test in Neo Testing.** Build Core 0.1.10 first, then Farming 0.7.44, Mining 0.7.15 and Logistics 0.1.39. Check shared read-only cargo screens (2, 9 and 27 slots), live item changes and courier routes around empty racks. Java parsing, layout bounds and isolated rack orientation checks passed. Full build and gameplay pending.
+**Core 0.1.10** on `fix/corner-foundation-occlusion` at `31f1563c` (last code change). NeoForge 1.21.1, Java 21. No release or merge requested.
 
-**Previous test.** Player reported Farming 0.7.43 and Logistics 0.1.38 looked good.
+**Next session — sheep wheat delivery.** Workshop 1.1 → Pull from GitHub first → Farming 0.7.45 and Logistics 0.1.40 → Neo Testing only. Core 0.1.10 and Mining 0.7.15 can stay installed. Sheep code is pushed. Java parsing and isolated demand and routing checks passed. Workshop build and in-game result are unconfirmed.
 
-**Core 0.1.10** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
+1. During work hours, use a powered standalone Sheep Barn with an assigned mailbox and no RS connection. Set two adult sheep, cap 8, Breeding on, Culling and Color Management off.
+2. Set wheat Keep to 0. Clear wheat from the herder, barn storage, inbox, trough and warehouse. Leave the wheat Farmer at least 128 surplus wheat above reserves with an assigned mailbox.
+3. Expect one 64-wheat request, a courier taking the order to the Farmer, direct delivery to the Sheep Barn, then feeding and breeding. Confirm the request clears. Record the player's result before moving on to dye.
 
-**Confirmed in game.** Gary empties the whole mailbox in one visit. Two couriers worked together on a delivery.
+**Previous checkpoint.** Player reported the worker inventory and empty rack update looked good on Core 0.1.10, Farming 0.7.44, Logistics 0.1.39 and Mining 0.7.15. Shared view-only cargo screens retain 2, 9 or 27 slots. Couriers avoid empty chest bays without preventing chest placement.
 
-
+**Shared UI.** WorkerPack supplies read-only resident inventory copies. CargoScreen is also used by the courier, who retains the activity line. Other workers show occupied slots. Build Core first when refreshing all modules.
 
 ## MAD Workshop • Windows
 
