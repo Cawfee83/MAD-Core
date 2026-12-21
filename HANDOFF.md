@@ -2,13 +2,15 @@
 
 ## Resume here
 
-**In progress.** Shared courier-style view-only worker inventory across Core, Farming and Mining. Logistics will keep couriers clear of empty rack bays. Player reports Farming 0.7.43 and Logistics 0.1.38 look good.
+**Next test in Neo Testing.** Build Core 0.1.10 first, then Farming 0.7.44, Mining 0.7.15 and Logistics 0.1.39. Check shared read-only cargo screens (2, 9 and 27 slots), live item changes and courier routes around empty racks. Java parsing, layout bounds and isolated rack orientation checks passed. Full build and gameplay pending.
 
-**Core 0.1.9** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
+**Previous test.** Player reported Farming 0.7.43 and Logistics 0.1.38 looked good.
+
+**Core 0.1.10** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21 • gameplay baseline `b7a477c0`. No release or merge requested.
 
 **Confirmed in game.** Gary empties the whole mailbox in one visit. Two couriers worked together on a delivery.
 
-**Next check in Neo Testing.** Watch a third visitor approach a busy mailbox. Verify the workers take turns at the envelope and resume their routes without getting stuck.
+
 
 ## MAD Workshop • Windows
 

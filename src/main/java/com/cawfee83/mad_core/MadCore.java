@@ -39,6 +39,7 @@ public final class MadCore {
             bus.addListener(RsBridge::registerCapabilities);
         }
         BLOCK_ENTITIES.register(bus);
+        WorkerPack.MENUS.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);
     }
