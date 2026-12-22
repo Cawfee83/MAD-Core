@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**0.1.13 • Workshop test pending.** Item hints use aqua for the main instruction and gray for details, with English fallbacks. Preserve user lore. Check Corner Foundation and Speed Upgrade, then verify silent recipe discovery on login. Survival crafting passed with 0.1.11 before the recipe book change.
+
 **MAD Core 0.1.12** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. Workshop test pending.
 
 **Next test** — Log into an existing world without JEI or Toast Control. Open a crafting table with Show All and verify MAD recipes appear without unlock toasts. Rejoin and check for repeats. The login handler compiled against NeoForge classes with bus stubs. Survival crafting passed on Core 0.1.11, Farming 0.7.55 and Mining 0.7.22 for Core corners and the Farmstead, Composter and Mining controllers.

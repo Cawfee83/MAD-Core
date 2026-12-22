@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mad_core"
-version="0.1.10"
+version="0.1.13"
 displayName="MAD: Core"
 enumExtensions="META-INF/mad_core.enumextensions.json"
 authors="Cawfee83"

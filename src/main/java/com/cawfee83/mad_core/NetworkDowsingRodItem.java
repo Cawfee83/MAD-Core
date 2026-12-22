@@ -22,9 +22,6 @@ import java.util.function.Consumer;
 @EventBusSubscriber(modid=MadCore.MOD_ID)
 public final class NetworkDowsingRodItem extends Item implements com.cawfee83.mad_core.SurveyRod {
     public NetworkDowsingRodItem(Properties properties){super(properties);}
-    @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> tooltip,TooltipFlag flag){
-        tooltip.add(Component.translatable("tooltip.mad_core.network_dowsing_rod").withStyle(ChatFormatting.GRAY));
-    }
     @Override public int getUseDuration(ItemStack stack,net.minecraft.world.entity.LivingEntity entity){return 72000;}
     @Override public UseAnim getUseAnimation(ItemStack stack){return UseAnim.NONE;}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
