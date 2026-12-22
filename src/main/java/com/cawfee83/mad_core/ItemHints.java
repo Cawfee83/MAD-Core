@@ -26,7 +26,7 @@ final class ItemHints {
         switch (id.getPath()) {
             case "speed_upgrade" -> {
                 tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.action",
-                    "Insert in a controller’s Upgrades tab.").withStyle(ChatFormatting.AQUA));
+                    "Right-click a controller with this upgrade.").withStyle(ChatFormatting.AQUA));
                 tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.detail",
                     "Up to 4 per controller.").withStyle(ChatFormatting.GRAY));
             }

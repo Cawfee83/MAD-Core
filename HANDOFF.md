@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**0.1.16 • UI hover help.** Check construction kit deposits, complete rows and refunds. Speed upgrades install by right-clicking the controller. Yellow purpose, aqua action, gray details, red warnings. Java syntax and isolated hover geometry checked. Workshop build and in-game verification pending.
+
 **0.1.15 • Workshop test pending.** Client ladder steps for muted MAD workers. Check a forester climbing both ways and stopping. Audible workers retain vanilla steps.
 
 **0.1.14 • Test pending.** Yellow explains the item, aqua shows setup or use, gray adds a short detail. Check the Corner Foundation and silent recipe unlocks.

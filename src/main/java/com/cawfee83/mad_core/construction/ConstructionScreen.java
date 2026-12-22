@@ -90,8 +90,16 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         int i = hovered(mx,my);
         if (i >= 0) {
             var mat = menu.materials.get(i);
-            String detail = refund ? menu.count(i)+" to collect" : (mat.required()-menu.count(i))+" needed";
-            g.renderTooltip(font,Component.literal(mat.name()+" • "+detail),mx,my);
+            int left=mat.required()-menu.count(i);
+            var lines=new java.util.ArrayList<Component>();
+            lines.add(Component.literal(mat.name()).withStyle(net.minecraft.ChatFormatting.YELLOW));
+            if(refund)lines.add(Component.literal(menu.count(i)+" to collect").withStyle(net.minecraft.ChatFormatting.GRAY));
+            else if(left<=0)lines.add(Component.literal("Fully supplied").withStyle(net.minecraft.ChatFormatting.GRAY));
+            else{
+                lines.add(Component.literal("Left-click to deposit • Right-click for one").withStyle(net.minecraft.ChatFormatting.AQUA));
+                lines.add(Component.literal(left+" more needed").withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+            g.renderComponentTooltip(font,lines,mx,my);
         } else renderTooltip(g,mx,my);
     }
 }
