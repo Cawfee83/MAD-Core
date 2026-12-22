@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**MAD Core 0.1.11** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. No release or merge requested.
+**MAD Core 0.1.12** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. Workshop test pending.
 
-**Next test — Survival pickaxe drops.** Core 0.1.11, Farming 0.7.48 and Mining 0.7.17 in Neo Release Testing without Logistics or RS. Previous build launched, eight controllers crafted and the enclosed 5×3 Farmstead worked with its built-in storage and bed. Mining 0.7.16 broke slowly and was lost. Added pickaxe tags for Mining Controller, Core Corner Foundation, Agriculture Terminal, Cattle Grid and Composter Controller. Tag and loot checks passed. Build and verify that a plain iron pickaxe promptly recovers a fresh controller and a free foundation before testing standalone mine startup. Composter still lacks a recipe. Large prefab Creative restrictions remain.
+**Next test** — Log into an existing world without JEI or Toast Control. Open a crafting table with Show All and verify MAD recipes appear without unlock toasts. Rejoin and check for repeats. The login handler compiled against NeoForge classes with bus stubs. Survival crafting passed on Core 0.1.11, Farming 0.7.55 and Mining 0.7.22 for Core corners and the Farmstead, Composter and Mining controllers.
 
 **Later with Logistics — sheep wheat delivery.** Workshop 1.1 → Pull from GitHub first → Farming 0.7.45 and Logistics 0.1.40 → Neo Testing only. Core 0.1.10 and Mining 0.7.15 can stay installed. Sheep code is pushed. Java parsing and isolated demand and routing checks passed. Workshop build and in-game result are unconfirmed.
 
