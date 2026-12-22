@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**0.1.15 • Workshop test pending.** Client ladder steps for muted MAD workers. Check a forester climbing both ways and stopping. Audible workers retain vanilla steps.
+
 **0.1.14 • Test pending.** Yellow explains the item, aqua shows setup or use, gray adds a short detail. Check the Corner Foundation and silent recipe unlocks.
 
 **0.1.13 • Workshop test pending.** Preserve user lore. Check Corner Foundation and Speed Upgrade, then verify silent recipe discovery on login. Survival crafting passed with 0.1.11 before the recipe book change.

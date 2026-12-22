@@ -35,6 +35,7 @@ public final class MadCore {
     }
     public MadCore(IEventBus bus) {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ItemHints::append);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(WorkerLadderSounds::afterTick);
         MadRecipeBook.register();
         if (net.neoforged.fml.ModList.get().isLoaded("refinedstorage")) {
             registerEncasedCable();
