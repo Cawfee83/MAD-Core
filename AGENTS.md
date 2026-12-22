@@ -13,3 +13,9 @@ Preserve the working preferences and the reasons behind design decisions when re
 Use `fix/corner-foundation-occlusion` for this line of work. Check the live head and installed Neo Testing version before changing code. Workshop version columns show local JARs. Keep tests small and give one concrete setup and expected result. Record isolated checks separately from the player's in-game observations.
 
 Core owns WorkerPack and CargoScreen. Keep client registration client-only, use live copies with server-side access checks, and preserve 2-slot courier, 9-slot resident and 27-slot miner layouts. Check downstream dependency versions when changing shared APIs.
+
+## Player-facing tooltips
+
+Keep item tooltips and mouse-over help consistent across controllers, tabs, fields, icons, construction kits and other menus. Use yellow for purpose, aqua for the next action, gray for useful details and red for warnings. Include only the lines the player needs right now. Keep the item name and custom lore intact. Use short, plain language and the exact control names. Explain important defaults, limits and irreversible actions before the click. Skip repeated labels, translation keys, developer notes, redundant game-mode labels and unrelated upgrade instructions. Keep technical detail in Diagnostics.
+
+Keep construction deposits, refunds and upgrade installation consistent with the actual controls.
