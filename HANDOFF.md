@@ -2,9 +2,11 @@
 
 ## Resume here
 
-**Core 0.1.10** on `fix/corner-foundation-occlusion` at `31f1563c` (last code change). NeoForge 1.21.1, Java 21. No release or merge requested.
+**MAD Core 0.1.11** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. No release or merge requested.
 
-**Next session — sheep wheat delivery.** Workshop 1.1 → Pull from GitHub first → Farming 0.7.45 and Logistics 0.1.40 → Neo Testing only. Core 0.1.10 and Mining 0.7.15 can stay installed. Sheep code is pushed. Java parsing and isolated demand and routing checks passed. Workshop build and in-game result are unconfirmed.
+**Next test — Survival pickaxe drops.** Core 0.1.11, Farming 0.7.48 and Mining 0.7.17 in Neo Release Testing without Logistics or RS. Previous build launched, eight controllers crafted and the enclosed 5×3 Farmstead worked with its built-in storage and bed. Mining 0.7.16 broke slowly and was lost. Added pickaxe tags for Mining Controller, Core Corner Foundation, Agriculture Terminal, Cattle Grid and Composter Controller. Tag and loot checks passed. Build and verify that a plain iron pickaxe promptly recovers a fresh controller and a free foundation before testing standalone mine startup. Composter still lacks a recipe. Large prefab Creative restrictions remain.
+
+**Later with Logistics — sheep wheat delivery.** Workshop 1.1 → Pull from GitHub first → Farming 0.7.45 and Logistics 0.1.40 → Neo Testing only. Core 0.1.10 and Mining 0.7.15 can stay installed. Sheep code is pushed. Java parsing and isolated demand and routing checks passed. Workshop build and in-game result are unconfirmed.
 
 1. During work hours, use a powered standalone Sheep Barn with an assigned mailbox and no RS connection. Set two adult sheep, cap 8, Breeding on, Culling and Color Management off.
 2. Set wheat Keep to 0. Clear wheat from the herder, barn storage, inbox, trough and warehouse. Leave the wheat Farmer at least 128 surplus wheat above reserves with an assigned mailbox.
