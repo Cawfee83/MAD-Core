@@ -13,28 +13,36 @@ final class ItemHints {
         var id = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
         if (id == null || !id.getNamespace().equals("mad_core")) return;
         var tip = event.getToolTip();
+        String purpose = switch (id.getPath()) {
+            case "speed_upgrade" -> "Speeds up a worker’s tasks by 50%.";
+            case "corner_foundation" -> "Marks a corner of a building site.";
+            case "network_dowsing_rod" -> "Highlights nearby network blocks.";
+            case "encased_cable" -> "Carries a Refined Storage connection.";
+            default -> null;
+        };
+        if (purpose == null) return;
+        tip.add(Component.translatableWithFallback("tooltip.mad_core." + id.getPath() + ".purpose",
+            purpose).withStyle(ChatFormatting.YELLOW));
         switch (id.getPath()) {
             case "speed_upgrade" -> {
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.line1",
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.action",
                     "Insert in a controller’s Upgrades tab.").withStyle(ChatFormatting.AQUA));
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.line2",
-                    "+50% work speed each · Up to 4").withStyle(ChatFormatting.GRAY));
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.speed_upgrade.detail",
+                    "Up to 4 per controller.").withStyle(ChatFormatting.GRAY));
             }
             case "corner_foundation" -> {
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.corner_foundation.line1",
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.corner_foundation.action",
                     "Use three with a controller in a 5×5 square.").withStyle(ChatFormatting.AQUA));
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.corner_foundation.line2",
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.corner_foundation.detail",
                     "Place one block at each corner.").withStyle(ChatFormatting.GRAY));
             }
             case "network_dowsing_rod" -> {
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.network_dowsing_rod.line1",
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.network_dowsing_rod.action",
                     "Hold right-click with the rod in your main hand.").withStyle(ChatFormatting.AQUA));
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.network_dowsing_rod.line2",
-                    "Highlights nearby network blocks.").withStyle(ChatFormatting.GRAY));
             }
             case "encased_cable" -> {
-                tip.add(Component.translatableWithFallback("tooltip.mad_core.encased_cable.line1",
-                    "Connect Refined Storage devices through walls.").withStyle(ChatFormatting.AQUA));
+                tip.add(Component.translatableWithFallback("tooltip.mad_core.encased_cable.action",
+                    "Place between cables or devices.").withStyle(ChatFormatting.AQUA));
             }
         }
     }

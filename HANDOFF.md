@@ -2,7 +2,9 @@
 
 ## Resume here
 
-**0.1.13 • Workshop test pending.** Item hints use aqua for the main instruction and gray for details, with English fallbacks. Preserve user lore. Check Corner Foundation and Speed Upgrade, then verify silent recipe discovery on login. Survival crafting passed with 0.1.11 before the recipe book change.
+**0.1.14 • Test pending.** Yellow explains the item, aqua shows setup or use, gray adds a short detail. Check the Corner Foundation and silent recipe unlocks.
+
+**0.1.13 • Workshop test pending.** Preserve user lore. Check Corner Foundation and Speed Upgrade, then verify silent recipe discovery on login. Survival crafting passed with 0.1.11 before the recipe book change.
 
 **MAD Core 0.1.12** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. Workshop test pending.
 
