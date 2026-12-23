@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**Core 0.1.17 + Farming 0.7.119 • Workshop test pending.** Build both for Neo Testing. Route all worker vocalizations through com.cawfee83.mad_core.audio.WorkerAudio.VOICE. Mute Friendly Creatures, raise Voice/Speech and listen two blocks from Bo Peep during bellows strokes. Mute Voice/Speech for comparison. Check the fisherman's whistle and throat clearing. Tools unchanged. Core metadata now follows Gradle.
+
 **0.1.16 • UI hover help.** Check construction kit deposits, complete rows and refunds. Speed upgrades install by right-clicking the controller. Yellow purpose, aqua action, gray details, red warnings. Java syntax and isolated hover geometry checked. Workshop build and in-game verification pending.
 
 **0.1.15 • Workshop test pending.** Client ladder steps for muted MAD workers. Check a forester climbing both ways and stopping. Audible workers retain vanilla steps.

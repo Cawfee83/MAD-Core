@@ -34,3 +34,11 @@ dependencies {
     compileOnly refinedStorage
     if (!project.hasProperty('withoutRS')) runtimeOnly refinedStorage
 }
+
+def releaseVersion = project.version.toString()
+tasks.named('processResources').configure {
+    inputs.property('mod_version', releaseVersion)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(mod_version: releaseVersion)
+    }
+}
