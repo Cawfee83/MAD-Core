@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**0.1.21 • WorkerCarry.** Neo Testing with Farming 0.7.133. One handle per task, renew hold every server tick and release on unlink. Server tick cancellation expires after missed renewals, leaving the actual mob and its AI flags intact. Core owns grip position, conflict checks and burst timing. Farming owns the chicken presentation and escort policy.
+
+Java 21 parsed five changed sources. Isolated Core checks with stub game types passed for range, competing holds, renewal, release, leash takeover, missing owner, timeout and burst timing. Workshop versions unavailable. No Gradle or live test here. Next run a long coop cull with both variants, verify pickup, flaps, door clearance and one deposit, then interrupt a second carry and check recovery. No release.
+
+## Previous checkpoint
+
 **0.1.20 • Worker voices.** Neo Testing only. Build Core 0.1.20 first, then Farming 0.7.127, Mining 0.7.38 and Logistics 0.1.68. Local Workshop versions unavailable. No release upload.
 
 WorkerAudio handles 13 paired replies, five alternate shepherd cues, alternate whistle and throat-clear, and two pipe breaths. Use Role and matching _base and _alt resources for future workers. Keep VOICE separate from creature and tool audio.
