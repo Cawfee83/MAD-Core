@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**0.1.18 • Shared worker scheduling and storage order.** Neo Testing only. Build Core 0.1.18 first, then Farming 0.7.125, Mining 0.7.36 and Logistics 0.1.66. Local Workshop checkout and installed versions unavailable. No release upload.
+
+WorkerBudget coordinates existing Farming and Mining discovery batches per server level (4 scans, 3 routes, 24 lure checks per tick). Idle courier path searches have a separate two-grant queue. ServiceOrder prefers units already reachable within a service leg, preserving a leading network target. Future workers should retry deferred discovery without advancing failure timers. Keep motion, commits, and safety checks live.
+
+Java 21 isolated checks passed for scheduling fairness (120 contenders), separate worlds, mixed worker queues and service order. Mail lookup simulation passed for unload, replacement, reassignment and release. Changed Java files parsed. Full NeoForge build and in-game behavior pending. Run WorkerPolicyCheck with assertions. In Neo Testing start several farm residents and a miner together and verify each gets a turn.
+
+## Previous checkpoint
+
 **Core 0.1.17 + Farming 0.7.119 • Workshop test pending.** Build both for Neo Testing. Route all worker vocalizations through com.cawfee83.mad_core.audio.WorkerAudio.VOICE. Mute Friendly Creatures, raise Voice/Speech and listen two blocks from Bo Peep during bellows strokes. Mute Voice/Speech for comparison. Check the fisherman's whistle and throat clearing. Tools unchanged. Core metadata now follows Gradle.
 
 **0.1.16 • UI hover help.** Check construction kit deposits, complete rows and refunds. Speed upgrades install by right-clicking the controller. Yellow purpose, aqua action, gray details, red warnings. Java syntax and isolated hover geometry checked. Workshop build and in-game verification pending.
