@@ -34,6 +34,7 @@ public final class MadCore {
         ENCASED_CABLE_BE=BLOCK_ENTITIES.register("encased_cable",()->BlockEntityType.Builder.of(EncasedCableEntity::new,ENCASED_CABLE.get()).build(null));
     }
     public MadCore(IEventBus bus) {
+        com.cawfee83.mad_core.audio.WorkerAudio.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ItemHints::append);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(WorkerLadderSounds::afterTick);
         MadRecipeBook.register();

@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**0.1.20 • Worker voices.** Neo Testing only. Build Core 0.1.20 first, then Farming 0.7.127, Mining 0.7.38 and Logistics 0.1.68. Local Workshop versions unavailable. No release upload.
+
+WorkerAudio handles 13 paired replies, five alternate shepherd cues, alternate whistle and throat-clear, and two pipe breaths. Use Role and matching _base and _alt resources for future workers. Keep VOICE separate from creature and tool audio.
+
+Sneak and use a brush to hear the new style. Three-second reply cooldown per worker. Previously quiet workers also acknowledge successful inventory opens. No new idle chatter. Java 21 syntax and isolated selection, registration, sleep, cooldown and puff timing checks passed. 35 mono Vorbis files decoded. Full build and live mix pending. Next, toggle the style twice at least three seconds apart, then mute Voice/Speech to confirm silence.
+
+## Previous checkpoint
+
 **0.1.19 • Worker appearance variants.** Neo Testing only. Build Core 0.1.19 first, then Farming 0.7.126, Mining 0.7.37 and Logistics 0.1.67. Installed JARs and local Workshop versions unavailable. No release upload.
 
 WorkerStyle owns persistent controller bits. WorkerPortrait and the original 256×256 portrait atlas are client-only. The 13 looks use 21 face frames including courier duty, rest and sleep. Keep portrait enum order aligned with the atlas.

@@ -1,0 +1,317 @@
+{
+  "ram_hup": {
+    "subtitle": "subtitles.mad_core.shepherd_effort",
+    "sounds": [
+      {
+        "name": "mad_core:ram_hup",
+        "attenuation_distance": 5
+      }
+    ]
+  },
+  "ram_heh": {
+    "subtitle": "subtitles.mad_core.shepherd_effort",
+    "sounds": [
+      {
+        "name": "mad_core:ram_heh",
+        "attenuation_distance": 5
+      }
+    ]
+  },
+  "ram_hah": {
+    "subtitle": "subtitles.mad_core.shepherd_effort",
+    "sounds": [
+      {
+        "name": "mad_core:ram_hah",
+        "attenuation_distance": 5
+      }
+    ]
+  },
+  "ram_hop": {
+    "subtitle": "subtitles.mad_core.shepherd_effort",
+    "sounds": [
+      {
+        "name": "mad_core:ram_hop",
+        "attenuation_distance": 5
+      }
+    ]
+  },
+  "ram_phew": {
+    "subtitle": "subtitles.mad_core.shepherd_relief",
+    "sounds": [
+      {
+        "name": "mad_core:ram_phew",
+        "attenuation_distance": 5
+      }
+    ]
+  },
+  "angler_whistle": {
+    "subtitle": "subtitles.mad_core.angler_whistle",
+    "sounds": [
+      {
+        "name": "mad_core:angler_whistle",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "angler_throat": {
+    "subtitle": "subtitles.mad_core.angler_throat",
+    "sounds": [
+      {
+        "name": "mad_core:angler_throat",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "pipe_low": {
+    "subtitle": "subtitles.mad_core.pipe_breath",
+    "sounds": [
+      {
+        "name": "mad_core:pipe_low",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "pipe_high": {
+    "subtitle": "subtitles.mad_core.pipe_breath",
+    "sounds": [
+      {
+        "name": "mad_core:pipe_high",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "farmer_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:farmer_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "farmer_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:farmer_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "forester_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:forester_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "forester_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:forester_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "shepherd_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:shepherd_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "shepherd_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:shepherd_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "angler_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:angler_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "angler_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:angler_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "keeper_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:keeper_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "keeper_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:keeper_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "rancher_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:rancher_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "rancher_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:rancher_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "swine_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:swine_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "swine_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:swine_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "composter_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:composter_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "composter_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:composter_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "miner_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:miner_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "miner_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:miner_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "pip_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:pip_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "pip_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:pip_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "hazel_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:hazel_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "hazel_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:hazel_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "jasper_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:jasper_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "jasper_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:jasper_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "clover_base": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:clover_base",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "clover_alt": {
+    "subtitle": "subtitles.mad_core.worker_reply",
+    "sounds": [
+      {
+        "name": "mad_core:clover_alt",
+        "attenuation_distance": 6
+      }
+    ]
+  }
+}
