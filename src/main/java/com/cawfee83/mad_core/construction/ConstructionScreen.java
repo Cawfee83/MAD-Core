@@ -70,7 +70,7 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         g.drawString(font,title,8,7,GOLD,false);
         String label = switch (menu.status()) {
             case CHECKING -> "Checking site…";
-            case CLEAR -> menu.ready() ? "Ready for construction" : "Site clear • Waiting for materials";
+            case CLEAR -> menu.ready() ? "Ready for construction" : "Hover here for missing materials";
             case BLOCKED -> "Site obstructed or unavailable";
             case FOUNDATION -> "Restore the 5×5 foundations";
             case REFUND -> "Refund pending • Make inventory space";
@@ -88,7 +88,16 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         build.active = free && menu.ready();
         super.render(g,mx,my,partial);
         int i = hovered(mx,my);
-        if (i >= 0) {
+        if(!refund&&!menu.ready()&&mx>=leftPos+6&&mx<leftPos+imageWidth-6&&my>=topPos+18&&my<topPos+31){
+            var lines=new java.util.ArrayList<Component>();
+            lines.add(Component.literal("Still needed for construction").withStyle(net.minecraft.ChatFormatting.YELLOW));
+            for(int j=0;j<menu.materials.size();j++){
+                var mat=menu.materials.get(j);
+                int gap=mat.required()-menu.count(j);
+                if(gap>0)lines.add(Component.literal(com.cawfee83.mad_core.worker.SupplyMessage.quantity(gap,mat.name())));
+            }
+            g.renderComponentTooltip(font,lines,mx,my);
+        }else if (i >= 0) {
             var mat = menu.materials.get(i);
             int left=mat.required()-menu.count(i);
             var lines=new java.util.ArrayList<Component>();
