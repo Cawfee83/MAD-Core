@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**0.1.22 • WorkerParticles.** Neo Testing. Build Core before Farming 0.7.139. Shared client-only ambient effect API in client/WorkerParticles. A visible renderer owns one Source per machine. Use due() before sampling and emit() for loaded chunk, range, camera and shared per-tick limits. Minimal suppresses all, Decreased caps at one per tick, All at three. No common-side client class references. First consumer is the greenhouse. Existing gameplay particles are unchanged.
+
+Isolated Java 21 stub test passed cadence, camera, distance, settings and caps. No local Workshop or Gradle build. Compare nearby greenhouses at All and Minimal in Neo Testing.
+
+## Previous test
+
 **0.1.21 • WorkerCarry.** Neo Testing with Farming 0.7.133. One handle per task, renew hold every server tick and release on unlink. Server tick cancellation expires after missed renewals, leaving the actual mob and its AI flags intact. Core owns grip position, conflict checks and burst timing. Farming owns the chicken presentation and escort policy.
 
 Java 21 parsed five changed sources. Isolated Core checks with stub game types passed for range, competing holds, renewal, release, leash takeover, missing owner, timeout and burst timing. Workshop versions unavailable. No Gradle or live test here. Next run a long coop cull with both variants, verify pickup, flaps, door clearance and one deposit, then interrupt a second carry and check recovery. No release.
