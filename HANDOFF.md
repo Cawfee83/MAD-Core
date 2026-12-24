@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**0.1.23 • Share worker demand and optional order review.** Neo Testing with Core 0.1.23, Logistics 0.1.73, Farming 0.7.142 and Mining 0.7.40. WorkerDemand owns deficits, row limits, order ownership and single-use inbox quantities. WorkerOrders is an optional server bridge installed by Logistics. Future workers call WorkerOrders.review(controller, key, deficits) with complete live quantities after local, carried and Keep accounting on normal polls and settings changes. Do not include inbox or courier cargo in the local totals. Skip unknown snapshots. Cancel only the matching named automatic order.
+
+Java 21 syntax and isolated review checks with stand-ins passed. Gradle, Workshop and live gameplay unverified. Run a worker without Logistics and confirm ordinary local work continues.
+
 **0.1.22 • WorkerParticles.** Neo Testing. Build Core before Farming 0.7.139. Shared client-only ambient effect API in client/WorkerParticles. A visible renderer owns one Source per machine. Use due() before sampling and emit() for loaded chunk, range, camera and shared per-tick limits. Minimal suppresses all, Decreased caps at one per tick, All at three. No common-side client class references. First consumer is the greenhouse. Existing gameplay particles are unchanged.
 
 Isolated Java 21 stub test passed cadence, camera, distance, settings and caps. No local Workshop or Gradle build. Compare nearby greenhouses at All and Minimal in Neo Testing.
