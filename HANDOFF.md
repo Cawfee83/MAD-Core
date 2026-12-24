@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**0.1.26 • Wilma throat clear.** Neo Testing with Core 0.1.26 and Farming 0.7.154. Replaced the existing event clip with a short natural throat clear. Mono Vorbis decoded and reviewed. Check both angler variants during leisure on Voice/Speech in game. No whistle or pipe changes.
+
 **Share supply deficit messages and show missing construction materials (0.1.25).** Neo Testing with Core 0.1.25. SupplyMessage handles quantities and matching plank credits. Hover construction status to see all missing materials. Verify a partially funded kit. Isolated Java checks passed. Workshop compile and in-game testing pending.
 
 **0.1.24 • Share prefab terrain, shallow source checks, legacy floor codecs and deferred crop loot.** Neo Testing, build Core 0.1.24 first. Pending Workshop and in-game checks for preview, placement, crop drops and dismantling on existing farms. Keep deep and flowing water blocked outside purpose-built fishing supports.
