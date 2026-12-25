@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**0.1.27 • Neo Testing.** Shared mailbox return routes favor sheltered spots near beds and controllers and keep the front of the mailbox clear. Use Core 0.1.27, Farming 0.7.158, Mining 0.7.46 and Logistics 0.1.78. The player wants all workers to leave the post, do useful work or wait inside until delivery. Keep couriers, genuine outbound trips, alternate crops, manual orders and remote cancellation intact. Existing local versions unavailable. Java 21 parsed eight files. Isolated destination tests and miner visit checks passed with stubs. Workshop compilation and live pathing pending. Verify a posted paper remains accessible to a courier while its owner goes inside, then confirm physical collection after delivery.
+
+### Earlier candidate
+
 **MAD: Core 0.1.26 • Release candidate.** See RELEASE_NOTES.md. Workshop set: Core 0.1.26 first, Mining 0.7.44, Farming 0.7.156, Logistics 0.1.78. Verify all four load together. Local installed versions unavailable. Full Workshop build and game tests pending. No upload.
 
 ### Previous development notes
