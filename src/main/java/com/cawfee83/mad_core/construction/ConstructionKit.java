@@ -95,6 +95,13 @@ public final class ConstructionKit {
         entries.removeIf(e -> e.stack.isEmpty());
         inv.setChanged();
     }
+    /** Call once after the building has been removed. Vanilla splits stacks and drops overflow by the player. */
+    public void refundBuilding(Inventory inventory,ItemStack controller) {
+        inventory.placeItemBackInInventory(controller);
+        inventory.placeItemBackInInventory(new ItemStack(com.cawfee83.mad_core.MadCore.FOUNDATION_ITEM.get(),3));
+        drain(inventory::placeItemBackInInventory);
+    }
+
     public void drain(Consumer<ItemStack> drop) {
         while (!entries.isEmpty()) drop.accept(entries.removeLast().stack);
     }
