@@ -110,15 +110,17 @@ public final class ShoppingList extends Item {
             stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
         }
     }
-    @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
-        var player=e.getEntity();
-        if(player==null||!paper(e.getItemStack()))return;
-        var tag=read(e.getItemStack());
-        var design=designs.get(tag.getString("Design"));
+    record Row(String name,String amount,boolean ready){}
+    record Checklist(String project,BlockPos site,List<Row> rows){}
+    // Both views use the same recipe order and the same per-slot allocation.
+    static Checklist checklist(Player player,ItemStack list){
+        if(player==null||!paper(list))return null;
+        var tag=read(list);
+        String name=tag.getString("Design");
+        var design=designs.get(name);
         var needed=tag.getIntArray("Needed");
-        if(design==null||needed.length!=design.rows.size())return;
-        var tip=e.getToolTip();
-        tip.add(Component.literal("Site "+BlockPos.of(tag.getLong("Controller")).toShortString()).withStyle(ChatFormatting.DARK_GRAY));
+        if(design==null||needed.length!=design.rows.size())return null;
+        var rows=new ArrayList<Row>(needed.length);
         var inv=player.getInventory();
         int[] used=new int[inv.getContainerSize()];
         for(int i=0;i<needed.length;i++){
@@ -132,27 +134,39 @@ public final class ShoppingList extends Item {
             }
             boolean ready=have>=needed[i];
             String amount=needed[i]==0?"deposited":have+"/"+needed[i];
-            tip.add(Component.literal((ready?"✓ ":"□ ")+row.name()+"  "+amount)
-                .withStyle(ready?ChatFormatting.GREEN:ChatFormatting.GRAY));
+            rows.add(new Row(row.name(),amount,ready));
         }
-        tip.add(Component.literal("Right-click or drop to discard").withStyle(ChatFormatting.AQUA));
+        return new Checklist(name,BlockPos.of(tag.getLong("Controller")),rows);
+    }
+    @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
+        var list=checklist(e.getEntity(),e.getItemStack());
+        if(list==null)return;
+        var tip=e.getToolTip();
+        tip.add(Component.literal("Site "+list.site.toShortString()).withStyle(ChatFormatting.DARK_GRAY));
+        for(var row:list.rows){
+            tip.add(Component.literal((row.ready?"✓ ":"□ ")+row.name+"  "+row.amount)
+                .withStyle(row.ready?ChatFormatting.GREEN:ChatFormatting.GRAY));
+        }
+        tip.add(Component.literal("Hold in offhand to show checklist").withStyle(ChatFormatting.AQUA));
+        tip.add(Component.literal("Main-hand right-click or drop to discard").withStyle(ChatFormatting.GRAY));
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+        if(hand!=InteractionHand.MAIN_HAND)return InteractionResultHolder.pass(player.getItemInHand(hand));
         if(!level.isClientSide)player.setItemInHand(hand,ItemStack.EMPTY);
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand),level.isClientSide);
     }
     @SubscribeEvent public static void block(PlayerInteractEvent.RightClickBlock e){
-        if(!paper(e.getItemStack()))return;
+        if(e.getHand()!=InteractionHand.MAIN_HAND||!paper(e.getItemStack()))return;
         e.setCancellationResult(InteractionResult.PASS);
         e.setCanceled(true);
     }
     @SubscribeEvent public static void entity(PlayerInteractEvent.EntityInteract event){
-        if(!paper(event.getItemStack()))return;
+        if(event.getHand()!=InteractionHand.MAIN_HAND||!paper(event.getItemStack()))return;
         event.setCancellationResult(InteractionResult.PASS);
         event.setCanceled(true);
     }
     @SubscribeEvent public static void entityAt(PlayerInteractEvent.EntityInteractSpecific event){
-        if(!paper(event.getItemStack()))return;
+        if(event.getHand()!=InteractionHand.MAIN_HAND||!paper(event.getItemStack()))return;
         event.setCancellationResult(InteractionResult.PASS);
         event.setCanceled(true);
     }

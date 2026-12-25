@@ -2,7 +2,13 @@
 
 ## Resume here
 
-**Project shopping lists • Neo Testing.** Build Core 0.1.29 first, then Farming 0.7.160, Mining 0.7.49 and Logistics 0.1.82. The kit paper button issues or refreshes one list in the player's inventory per project. Includes all eight Farming designs, the lodge, warehouse and elevator crate. Inventory checks use each recipe's predicates. The list retains its last site balance while away. Loaded sites refresh or invalidate carried lists every ten ticks. Right-click or drop discards the list. Keep new kits registered on both sides.
+**0.1.30 • Offhand shopping checklist.** Build Core only with existing Farming 0.7.160, Mining 0.7.49 and Logistics 0.1.82. All lists share tooltip allocation and HUD rows. Render upper right during play and alongside containers. F1 hides the checklist. Pass through offhand use on air, blocks and entities. Main-hand right-click and drops discard the paper.
+
+Java parsing and isolated tests with stand-ins passed for inventory counts, both hands, disposal, hiding and chest layout. Workshop compilation and game testing pending. Equip a list in the offhand and take mixed logs from a chest. Verify the live checkmark, F1 and that repeated chest opens preserve the list.
+
+### Previous build
+
+**Project shopping lists • Neo Testing.** Build Core 0.1.29 first, then Farming 0.7.160, Mining 0.7.49 and Logistics 0.1.82. The kit paper button issues or refreshes one list in the player's inventory per project. Includes all eight Farming designs, the lodge, warehouse and elevator crate. Inventory checks use each recipe's predicates. The list retains its last site balance while away. Loaded sites refresh or invalidate carried lists every ten ticks. Main-hand right-click or drop discards the list. Keep new kits registered on both sides.
 
 Java parsing and isolated list checks with stand-ins passed for mixed stacks, full inventories, repeated clicks, deposits, unloads, replacement and completion. Workshop build and live testing pending. Test two half-supplied kits, then deposit mixed wood, reposition and refresh. Verify the second list survives completing the first and that dropping a list leaves no item.
 
