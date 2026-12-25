@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**MAD: Core 0.1.26 • Release candidate.** See RELEASE_NOTES.md. Workshop set: Core 0.1.26 first, Mining 0.7.44, Farming 0.7.156, Logistics 0.1.78. Verify all four load together. Local installed versions unavailable. Full Workshop build and game tests pending. No upload.
+
+### Previous development notes
+
 **0.1.26 • Wilma throat clear.** Neo Testing with Core 0.1.26 and Farming 0.7.154. Replaced the existing event clip with a short natural throat clear. Mono Vorbis decoded and reviewed. Check both angler variants during leisure on Voice/Speech in game. No whistle or pipe changes.
 
 **Share supply deficit messages and show missing construction materials (0.1.25).** Neo Testing with Core 0.1.25. SupplyMessage handles quantities and matching plank credits. Hover construction status to see all missing materials. Verify a partially funded kit. Isolated Java checks passed. Workshop compile and in-game testing pending.
