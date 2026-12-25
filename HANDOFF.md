@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**0.1.32 • Offhand storage highlights.** Build Core only. Reuse the live checklist deficit and recipe predicates for gold borders, tint and hover counts across all lists. Ignore player, crafting, locked and inactive slots. Standard storage uses NeoForge container foreground events. Optional client RsShoppingMixin follows Refined Storage 2.0.9 virtual item cells and resource tooltips. Exclude zero-stock entries and fluids. No RS jar changes.
+
+Java parsing and isolated tests with stand-ins passed for item alternatives, remaining counts, slot exclusions, list completion and virtual grid cases. Workshop compilation, optional mixin loading and live rendering pending. Test 32 of 48 planks in inventory with a chest and a filtered, scrolled RS grid. Check both wood variants show 16 more needed and clear on pickup. Also check standalone launch without RS.
+
+### Previous build
+
 **0.1.31 • Shopping list position.** Build Core only. Keep the checklist upper right during play and upper left in inventory and container screens to leave the right margin for JEI. Scale against the space beside or above the container and account for the vanilla recipe book. Offhand use still passes through.
 
 Java syntax and isolated checks with stand-ins passed for screen transitions, F1, chest, recipe book widths and hand interactions. Workshop and live JEI testing pending. Open a chest with a list equipped, toggle the recipe book in inventory, then close the screen and verify the checklist returns to the right.

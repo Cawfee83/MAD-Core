@@ -2,6 +2,17 @@ package com.cawfee83.mad_core.construction;
 
 import com.cawfee83.mad_core.MadCore;
 import net.minecraft.client.Minecraft;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.neoforged.neoforge.client.event.ContainerScreenEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -27,20 +38,64 @@ public final class ShoppingHud {
         if(e.getScreen() instanceof AbstractContainerScreen<?> screen)
             draw(e.getGuiGraphics(),screen);
     }
-    private static void draw(GuiGraphics g,AbstractContainerScreen<?> screen){
+    private static ShoppingList.Checklist current(){
         var mc=Minecraft.getInstance();
         var player=mc.player;
-        if(player==null||mc.options.hideGui)return;
+        if(player==null||mc.options.hideGui)return null;
         var stack=player.getOffhandItem();
         if(!stack.is(MadCore.SHOPPING_LIST.get())){
-            held=ItemStack.EMPTY;list=null;return;
+            held=ItemStack.EMPTY;list=null;return null;
         }
         if(held!=stack||tick!=player.tickCount){
             held=stack;tick=player.tickCount;
             list=ShoppingList.checklist(player,stack);
         }
+        return list;
+    }
+    public static int missing(ItemStack stack){
+        var checklist=current();
+        return checklist==null?0:checklist.missing(stack);
+    }
+    public static Component hint(int count){
+        return Component.literal("Shopping List — "+count+" more needed").withStyle(ChatFormatting.GOLD);
+    }
+    public static void mark(GuiGraphics g,int x,int y){
+        g.fill(x,y,x+16,y+16,0x35ffca45);
+        g.renderOutline(x-1,y-1,18,18,0xffefb943);
+    }
+    private static boolean storageMenu(AbstractContainerScreen<?> screen){
+        return !(screen instanceof InventoryScreen||screen instanceof CreativeModeInventoryScreen);
+    }
+    private static boolean eligible(Slot slot){
+        return slot!=null&&slot.isActive()&&!(slot.container instanceof Inventory)
+            &&!(slot.container instanceof CraftingContainer)&&!(slot.container instanceof ResultContainer)
+            &&!(slot instanceof ResultSlot)&&slot.hasItem();
+    }
+    // NeoForge has translated the foreground pose to the menu's top-left.
+    @SubscribeEvent public static void slots(ContainerScreenEvent.Render.Foreground e){
+        var screen=e.getContainerScreen();
+        if(!storageMenu(screen))return;
+        var checklist=current();
+        if(checklist==null)return;
+        for(var slot:screen.getMenu().slots){
+            if(eligible(slot)&&checklist.missing(slot.getItem())>0&&slot.mayPickup(Minecraft.getInstance().player))
+                mark(e.getGuiGraphics(),slot.x,slot.y);
+        }
+    }
+    @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
+        var mc=Minecraft.getInstance();
+        if(mc.player==null||e.getEntity()!=mc.player||!(mc.screen instanceof AbstractContainerScreen<?> screen)
+            ||!storageMenu(screen)||current()==null)return;
+        var slot=screen.getSlotUnderMouse();
+        // Never append to a recipe browser's independent tooltip.
+        if(!eligible(slot)||!ItemStack.isSameItemSameComponents(slot.getItem(),e.getItemStack()))return;
+        int count=missing(e.getItemStack());
+        if(count>0&&slot.mayPickup(mc.player))e.getToolTip().add(hint(count));
+    }
+    private static void draw(GuiGraphics g,AbstractContainerScreen<?> screen){
+        var list=current();
         if(list==null)return;
-        var font=mc.font;
+        var font=Minecraft.getInstance().font;
         int width=Math.max(124,font.width(list.project())+16);
         for(var row:list.rows())
             width=Math.max(width,35+font.width(row.name())+Math.max(font.width("deposited"),font.width(row.amount())));

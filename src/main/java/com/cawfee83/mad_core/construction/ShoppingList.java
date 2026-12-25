@@ -110,8 +110,17 @@ public final class ShoppingList extends Item {
             stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
         }
     }
-    record Row(String name,String amount,boolean ready){}
-    record Checklist(String project,BlockPos site,List<Row> rows){}
+    record Row(String name,String amount,int missing,java.util.function.Predicate<ItemStack> accepts){
+        boolean ready(){return missing==0;}
+    }
+    record Checklist(String project,BlockPos site,List<Row> rows){
+        int missing(ItemStack stack){
+            if(stack.isEmpty())return 0;
+            int total=0;
+            for(var row:rows)if(!row.ready()&&row.accepts.test(stack))total+=row.missing;
+            return total;
+        }
+    }
     // Both views use the same recipe order and the same per-slot allocation.
     static Checklist checklist(Player player,ItemStack list){
         if(player==null||!paper(list))return null;
@@ -132,9 +141,8 @@ public final class ShoppingList extends Item {
                 int take=Math.min(needed[i]-have,stack.getCount()-used[j]);
                 used[j]+=take;have+=take;
             }
-            boolean ready=have>=needed[i];
             String amount=needed[i]==0?"deposited":have+"/"+needed[i];
-            rows.add(new Row(row.name(),amount,ready));
+            rows.add(new Row(row.name(),amount,needed[i]-have,row.accepts()));
         }
         return new Checklist(name,BlockPos.of(tag.getLong("Controller")),rows);
     }
@@ -144,8 +152,8 @@ public final class ShoppingList extends Item {
         var tip=e.getToolTip();
         tip.add(Component.literal("Site "+list.site.toShortString()).withStyle(ChatFormatting.DARK_GRAY));
         for(var row:list.rows){
-            tip.add(Component.literal((row.ready?"✓ ":"□ ")+row.name+"  "+row.amount)
-                .withStyle(row.ready?ChatFormatting.GREEN:ChatFormatting.GRAY));
+            tip.add(Component.literal((row.ready()?"✓ ":"□ ")+row.name+"  "+row.amount)
+                .withStyle(row.ready()?ChatFormatting.GREEN:ChatFormatting.GRAY));
         }
         tip.add(Component.literal("Hold in offhand to show checklist").withStyle(ChatFormatting.AQUA));
         tip.add(Component.literal("Main-hand right-click or drop to discard").withStyle(ChatFormatting.GRAY));
