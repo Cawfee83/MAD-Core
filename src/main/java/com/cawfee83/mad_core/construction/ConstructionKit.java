@@ -44,9 +44,41 @@ public final class ConstructionKit {
         entries.add(new Entry(row, from.split(n)));
         return n;
     }
+    // A recipe row may hold several variants. Expose one actual stack at a time.
+    public ItemStack top(int row) {
+        ItemStack result = ItemStack.EMPTY;
+        for (var e : entries.reversed()) if (e.row == row) {
+            if (result.isEmpty()) result = e.stack.copy();
+            else if (ItemStack.isSameItemSameComponents(result, e.stack))
+                result.grow(Math.min(e.stack.getCount(), result.getMaxStackSize() - result.getCount()));
+            if (result.getCount() >= result.getMaxStackSize()) break;
+        }
+        return result;
+    }
+    public ItemStack take(int row, boolean half) {
+        var result = top(row);
+        if (result.isEmpty()) return result;
+        if (half) result.setCount((result.getCount()+1)/2);
+        int left = result.getCount();
+        for (var e : entries.reversed()) if (e.row == row && ItemStack.isSameItemSameComponents(e.stack,result)) {
+            int n = Math.min(left,e.stack.getCount());
+            e.stack.shrink(n);
+            left -= n;
+            if (left == 0) break;
+        }
+        entries.removeIf(e -> e.stack.isEmpty());
+        return result;
+    }
+    public boolean transfer(int row, Inventory inv) {
+        int before = count(row);
+        collect(inv,row);
+        return before != count(row);
+    }
     // Inventory.add can discard overflow for Creative players. Only transfer what fits.
-    public void collect(Inventory inv) {
+    public void collect(Inventory inv) { collect(inv,-1); }
+    private void collect(Inventory inv,int row) {
         for (var e : entries) {
+            if (row >= 0 && e.row != row) continue;
             var from = e.stack;
             for (int pass = 0; pass < 2 && !from.isEmpty(); pass++) {
                 for (int i = 0; i < inv.items.size() && !from.isEmpty(); i++) {

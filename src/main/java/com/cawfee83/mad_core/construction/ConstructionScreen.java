@@ -10,7 +10,7 @@ import static com.cawfee83.mad_core.construction.ConstructionMenu.*;
 
 public class ConstructionScreen<T extends ConstructionMenu> extends AbstractContainerScreen<T> {
     private static final int GOLD = 0xffe5bd83, GREEN = 0xff91c89e, TEXT = 0xffdfd2bf;
-    private Button move, cancel, build;
+    private Button move, markers, build;
 
     public ConstructionScreen(T menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -29,7 +29,7 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
             .bounds(leftPos + 204, topPos + 3, 40, 15).build());
         move = button("Reposition", 7, 73, MOVE);
-        cancel = button("Cancel Construction", 83, 116, CANCEL);
+        markers = button("Obstructions", 83, 116, INDICATORS);
         build = button("Build", 202, 41, BUILD);
     }
     private int x(int i) {
@@ -45,7 +45,7 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
     @Override public boolean mouseClicked(double mx, double my, int button) {
         int i = hovered(mx, my);
         if (i < 0 || button > 1) return super.mouseClicked(mx, my, button);
-        if (menu.status() != Status.REFUND) send(DEPOSIT + 2 * i + button);
+        send(hasShiftDown() && menu.getCarried().isEmpty() ? TRANSFER+i : DEPOSIT + 2*i + button);
         return true;
     }
     private void slot(GuiGraphics g, int x, int y, boolean done) {
@@ -55,13 +55,13 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
     @Override protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff715a42);
         g.fill(leftPos+1,topPos+1,leftPos+imageWidth-1,topPos+imageHeight-1,0xff211d19);
-        for (var s : menu.slots) slot(g,leftPos+s.x-1,topPos+s.y-1,false);
+        for (var s : menu.slots) if(s.isActive()) slot(g,leftPos+s.x-1,topPos+s.y-1,false);
         for (int i = 0; i < menu.materials.size(); i++) {
             var mat = menu.materials.get(i);
             int x = x(i), y = y(i), n = menu.count(i);
             boolean done = n >= mat.required();
             slot(g,x,y,done);
-            g.renderFakeItem(new ItemStack(mat.icon()),x+1,y+1);
+            g.renderFakeItem(menu.icon(i).isEmpty()?new ItemStack(mat.icon()):menu.icon(i),x+1,y+1);
             if (n == 0) g.fill(x+1,y+1,x+17,y+17,0x88000000);
             g.drawCenteredString(font,n+"/"+mat.required(),x+9,y+21,done ? GREEN : GOLD);
         }
@@ -71,20 +71,19 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         String label = switch (menu.status()) {
             case CHECKING -> "Checking site…";
             case CLEAR -> menu.ready() ? "Ready for construction" : "Hover here for missing materials";
-            case BLOCKED -> "Site obstructed or unavailable";
+            case BLOCKED -> menu.blocked()>0 ? "Obstructions remaining • "+menu.blocked() : "Site unavailable • Check foundations";
             case FOUNDATION -> "Restore the 5×5 foundations";
-            case REFUND -> "Refund pending • Make inventory space";
+            case REFUND -> "Remove the returned materials";
         };
         g.drawString(font,label,8,20,menu.ready() ? GREEN : GOLD,false);
-        g.drawString(font,menu.status() == Status.REFUND ? "Collect remaining materials below" :
-            "Refunded on cancellation or demolition",8,menu.inventoryY-39,TEXT,false);
+        g.drawString(font,"Empty kit • Sneak + right-click controller",8,menu.inventoryY-39,TEXT,false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
         boolean refund = menu.status() == Status.REFUND;
         boolean free = menu.getCarried().isEmpty();
         move.active = free && !refund && menu.status() != Status.FOUNDATION;
-        cancel.active = free;
-        cancel.setMessage(Component.literal(refund ? "Collect Refund" : "Cancel Construction"));
+        markers.active = !refund;
+        markers.setMessage(Component.literal("Obstructions: "+(menu.visible()?"ON":"OFF")));
         build.active = free && menu.ready();
         super.render(g,mx,my,partial);
         int i = hovered(mx,my);
@@ -96,12 +95,17 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
                 int gap=mat.required()-menu.count(j);
                 if(gap>0)lines.add(Component.literal(com.cawfee83.mad_core.worker.SupplyMessage.quantity(gap,mat.name())));
             }
-            g.renderComponentTooltip(font,lines,mx,my);
+            if(lines.size()>1)g.renderComponentTooltip(font,lines,mx,my);
         }else if (i >= 0) {
             var mat = menu.materials.get(i);
             int left=mat.required()-menu.count(i);
             var lines=new java.util.ArrayList<Component>();
             lines.add(Component.literal(mat.name()).withStyle(net.minecraft.ChatFormatting.YELLOW));
+            if(!menu.icon(i).isEmpty()){
+                lines.add(menu.icon(i).getHoverName());
+                lines.add(Component.literal("Click to take • Right-click for half").withStyle(net.minecraft.ChatFormatting.AQUA));
+                lines.add(Component.literal("Shift-click to withdraw this row").withStyle(net.minecraft.ChatFormatting.AQUA));
+            }
             if(refund)lines.add(Component.literal(menu.count(i)+" to collect").withStyle(net.minecraft.ChatFormatting.GRAY));
             else if(left<=0)lines.add(Component.literal("Fully supplied").withStyle(net.minecraft.ChatFormatting.GRAY));
             else{
@@ -109,6 +113,8 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
                 lines.add(Component.literal(left+" more needed").withStyle(net.minecraft.ChatFormatting.GRAY));
             }
             g.renderComponentTooltip(font,lines,mx,my);
-        } else renderTooltip(g,mx,my);
+        } else if(markers.isHovered()) g.renderTooltip(font,Component.literal("Show or hide the footprint and blocked spaces"),mx,my);
+        else if(move.isHovered()) g.renderTooltip(font,Component.literal("Keep materials • Esc restores the previous plan"),mx,my);
+        else renderTooltip(g,mx,my);
     }
 }

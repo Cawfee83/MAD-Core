@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Construction sites • Neo Testing.** Build Core 0.1.28 first, then Farming 0.7.159, Mining 0.7.48 and Logistics 0.1.81 together. Accept a plan up to 16 blocks from its foundation despite obstructions. The owner's visible site shows blockers and a footprint after acceptance. Check entities at Build. Reposition keeps actual contributions and Esc leaves the previous plan in place. No Cancel button. Withdraw by stack, half or Shift-click a row. Only sneak-use an empty pending controller to pick it up. Existing standalone and completed building controls stay separate. The D.Y.E. machine has no corner kit.
+
+Java source parsing and isolated stack transfer checks with stand-ins passed. Workshop compilation and in-game testing pending. In Survival save over a buried block, load mixed wood, toggle outlines, reposition, then check pickup refusal before emptying the kit and recovering the controller once.
+
+### Earlier testing
+
 **0.1.27 • Neo Testing.** Shared mailbox return routes favor sheltered spots near beds and controllers and keep the front of the mailbox clear. Use Core 0.1.27, Farming 0.7.158, Mining 0.7.46 and Logistics 0.1.78. The player wants all workers to leave the post, do useful work or wait inside until delivery. Keep couriers, genuine outbound trips, alternate crops, manual orders and remote cancellation intact. Existing local versions unavailable. Java 21 parsed eight files. Isolated destination tests and miner visit checks passed with stubs. Workshop compilation and live pathing pending. Verify a posted paper remains accessible to a courier while its owner goes inside, then confirm physical collection after delivery.
 
 ### Earlier candidate
