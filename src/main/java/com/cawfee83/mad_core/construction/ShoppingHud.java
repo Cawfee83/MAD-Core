@@ -4,6 +4,7 @@ import com.cawfee83.mad_core.MadCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -18,15 +19,15 @@ public final class ShoppingHud {
     private static ItemStack held=ItemStack.EMPTY;
 
     @SubscribeEvent public static void world(RenderGuiEvent.Post e){
-        if(Minecraft.getInstance().screen==null)draw(e.getGuiGraphics(),0);
+        if(Minecraft.getInstance().screen==null)draw(e.getGuiGraphics(),null);
     }
     // Screens draw their own background over the world HUD. Draw only once,
     // in the margin beside the container, even when the player opens storage.
     @SubscribeEvent public static void storage(ScreenEvent.Render.Post e){
         if(e.getScreen() instanceof AbstractContainerScreen<?> screen)
-            draw(e.getGuiGraphics(),screen.getGuiLeft()+screen.getXSize());
+            draw(e.getGuiGraphics(),screen);
     }
-    private static void draw(GuiGraphics g,int rightEdge){
+    private static void draw(GuiGraphics g,AbstractContainerScreen<?> screen){
         var mc=Minecraft.getInstance();
         var player=mc.player;
         if(player==null||mc.options.hideGui)return;
@@ -44,11 +45,28 @@ public final class ShoppingHud {
         for(var row:list.rows())
             width=Math.max(width,35+font.width(row.name())+Math.max(font.width("deposited"),font.width(row.amount())));
         int height=25+12*list.rows().size();
-        int margin=rightEdge==0?6:3;
-        int available=g.guiWidth()-rightEdge-2*margin;
-        float scale=Math.min(1f,Math.min(Math.max(64,available)/(float)width,
-            (g.guiHeight()-2f*margin)/height));
-        float left=g.guiWidth()-margin-width*scale;
+        int margin=screen==null?6:3;
+        float scale=Math.min(1f,(g.guiHeight()-2f*margin)/height);
+        if(screen!=null){
+            // Keep the right margin free for JEI. Fit beside the menu or above
+            // it, whichever leaves more space for the checklist.
+            int side=screen.getGuiLeft();
+            int top=screen.getGuiTop();
+            for(var child:screen.children()){
+                if(child instanceof RecipeBookComponent book&&book.isVisible()){
+                    // Vanilla centers the 147 x 166 book on narrow screens
+                    // and shifts it left by 86 on wide screens. Include tabs.
+                    int bookLeft=(g.guiWidth()-147)/2-(g.guiWidth()>=379?86:0);
+                    side=Math.min(side,bookLeft-30);
+                    top=Math.min(top,(g.guiHeight()-166)/2);
+                    break;
+                }
+            }
+            float fit=Math.max((side-2f*margin)/width,(top-2f*margin)/height);
+            // Very wide modded menus can leave neither margin usable.
+            scale=Math.min(scale,Math.max(0.45f,fit));
+        }
+        float left=screen==null?g.guiWidth()-margin-width*scale:margin;
         var pose=g.pose();
         pose.pushPose();
         try{

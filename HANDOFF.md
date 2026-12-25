@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**0.1.31 • Shopping list position.** Build Core only. Keep the checklist upper right during play and upper left in inventory and container screens to leave the right margin for JEI. Scale against the space beside or above the container and account for the vanilla recipe book. Offhand use still passes through.
+
+Java syntax and isolated checks with stand-ins passed for screen transitions, F1, chest, recipe book widths and hand interactions. Workshop and live JEI testing pending. Open a chest with a list equipped, toggle the recipe book in inventory, then close the screen and verify the checklist returns to the right.
+
+### Previous build
+
 **0.1.30 • Offhand shopping checklist.** Build Core only with existing Farming 0.7.160, Mining 0.7.49 and Logistics 0.1.82. All lists share tooltip allocation and HUD rows. Render upper right during play and alongside containers. F1 hides the checklist. Pass through offhand use on air, blocks and entities. Main-hand right-click and drops discard the paper.
 
 Java parsing and isolated tests with stand-ins passed for inventory counts, both hands, disposal, hiding and chest layout. Workshop compilation and game testing pending. Equip a list in the offhand and take mixed logs from a chest. Verify the live checkmark, F1 and that repeated chest opens preserve the list.
