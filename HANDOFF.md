@@ -2,6 +2,16 @@
 
 ## Resume here
 
+**Testing 0.1.37 • Move the offhand shopping HUD with Alt+Home**
+
+Cycle four saved gameplay corners. Preserve the separate container layout and JEI exclusion.
+
+**Checks.** Java 21 syntax parse across the workspace and all ten controller recipe substitutions passed. No Gradle build or in-game verification of this revision here.
+
+**Next.** Cycle corners with a minimap active, relog and open a double chest.
+
+### Prior release notes
+
 **CurseForge preparation • NeoForge 1.21.1.** See RELEASE_NOTES.md. Core 0.1.36, Farming 0.7.162, Mining 0.7.51 and Logistics 0.1.84 (first public beta). Code snapshot 1b53958c3c on `fix/corner-foundation-occlusion`. Utilities unchanged. No upload or publication.
 
 **In game.** Player confirmed cyan guides through water, stopping above a tunnel and returning after a block was removed. Exact installed builds unverified.

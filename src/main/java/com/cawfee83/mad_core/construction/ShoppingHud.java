@@ -23,6 +23,22 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 public final class ShoppingHud {
     private static ShoppingList.Checklist list;
     private static int tick=-1;
+    private static final java.nio.file.Path POSITION=net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mad-shopping-corner.txt");
+    private static int corner=readCorner();
+    private static int readCorner(){
+        try{return Integer.parseInt(java.nio.file.Files.readString(POSITION).trim())&3;}
+        catch(java.io.IOException|NumberFormatException ignored){return 0;}
+    }
+    @SubscribeEvent public static void movePanel(net.neoforged.neoforge.client.event.InputEvent.Key event){
+        var mc=Minecraft.getInstance();
+        if(mc.screen!=null||mc.player==null||event.getAction()!=1||event.getKey()!=org.lwjgl.glfw.GLFW.GLFW_KEY_HOME
+            ||(event.getModifiers()&org.lwjgl.glfw.GLFW.GLFW_MOD_ALT)==0||current()==null)return;
+        corner=(corner+1)%4;
+        String message="Shopping list: "+new String[]{"top right","top left","bottom left","bottom right"}[corner];
+        try{java.nio.file.Files.writeString(POSITION,Integer.toString(corner));}
+        catch(java.io.IOException ex){message+=" (could not save)";}
+        mc.player.displayClientMessage(Component.literal(message),true);
+    }
     private static ItemStack held=ItemStack.EMPTY;
 
     @SubscribeEvent public static void world(RenderGuiEvent.Post e){
@@ -112,7 +128,7 @@ public final class ShoppingHud {
             width=Math.max(width,35+font.width(row.name())+Math.max(font.width("deposited"),font.width(row.amount())));
         int height=25+12*list.rows().size();
         int margin=screen==null?6:3;
-        float scale=Math.min(1f,(guiHeight-2f*margin)/height);
+        float scale=Math.min(1f,Math.min((guiWidth-2f*margin)/width,(guiHeight-2f*margin)/height));
         if(screen!=null){
             // Keep the right margin free for JEI. Fit beside the menu or above
             // it, whichever leaves more space for the checklist.
@@ -141,11 +157,12 @@ public final class ShoppingHud {
         int width=panel.width,height=panel.height,margin=panel.margin;
         float scale=panel.scale;
         var font=Minecraft.getInstance().font;
-        float left=screen==null?g.guiWidth()-margin-width*scale:margin;
+        float top=screen==null&&corner>=2?g.guiHeight()-margin-height*scale:margin;
+        float left=screen==null&&(corner==0||corner==3)?g.guiWidth()-margin-width*scale:margin;
         var pose=g.pose();
         pose.pushPose();
         try{
-            pose.translate(left,margin,0);
+            pose.translate(left,top,0);
             pose.scale(scale,scale,1);
             g.fill(0,0,width,height,0xc79c7950);
             g.fill(1,1,width-1,height-1,0xee211b16);

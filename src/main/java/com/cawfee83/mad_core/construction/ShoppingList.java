@@ -158,7 +158,7 @@ public final class ShoppingList extends Item {
             tip.add(Component.literal((row.ready()?"✓ ":"□ ")+row.name+"  "+row.amount)
                 .withStyle(row.ready()?ChatFormatting.GREEN:ChatFormatting.GRAY));
         }
-        tip.add(Component.literal("Hold in offhand to show checklist").withStyle(ChatFormatting.AQUA));
+        tip.add(Component.literal("Offhand: show list • Alt+Home: move HUD").withStyle(ChatFormatting.AQUA));
         tip.add(Component.literal("Main-hand right-click or drop to discard").withStyle(ChatFormatting.GRAY));
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
