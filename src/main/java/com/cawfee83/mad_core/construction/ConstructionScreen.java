@@ -34,6 +34,7 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
             .bounds(leftPos+7,topPos+menu.inventoryY-62,90,16)
             .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
                 "Optional cyan guides up to "+Survey.SUPPORT_DEPTH+" blocks deep. No extra materials required."))).build());
+        addRenderableWidget(ListPosition.button(leftPos+168,topPos+menu.inventoryY-44));
         move = button("Reposition", 7, 73, MOVE);
         markers = button("Obstructions", 83, 116, INDICATORS);
         build = button("Build", 202, 41, BUILD);
@@ -91,9 +92,10 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
             int n=menu.suggested();
             g.drawString(font,n+(n==1?" block suggested":" blocks suggested"),103,menu.inventoryY-58,0xff59ebf7,false);
         }
-        g.drawString(font,"Empty kit • Sneak + right-click controller",8,menu.inventoryY-39,TEXT,false);
+        g.drawString(font,"Empty kit • Sneak-use to pick up",8,menu.inventoryY-39,TEXT,false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
+        if(ListPosition.editingWorld())return;
         boolean refund = menu.status() == Status.REFUND;
         boolean free = menu.getCarried().isEmpty();
         paper.visible=!refund;

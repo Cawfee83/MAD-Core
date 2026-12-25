@@ -21,24 +21,12 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(modid=MadCore.MOD_ID,value=Dist.CLIENT)
 public final class ShoppingHud {
+    @SubscribeEvent public static void press(ScreenEvent.MouseButtonPressed.Pre e){ListPosition.press(e);}
+    @SubscribeEvent public static void drag(ScreenEvent.MouseDragged.Pre e){ListPosition.drag(e);}
+    @SubscribeEvent public static void release(ScreenEvent.MouseButtonReleased.Pre e){ListPosition.release(e);}
+    @SubscribeEvent public static void closing(ScreenEvent.Closing e){ListPosition.stop();}
     private static ShoppingList.Checklist list;
     private static int tick=-1;
-    private static final java.nio.file.Path POSITION=net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mad-shopping-corner.txt");
-    private static int corner=readCorner();
-    private static int readCorner(){
-        try{return Integer.parseInt(java.nio.file.Files.readString(POSITION).trim())&3;}
-        catch(java.io.IOException|NumberFormatException ignored){return 0;}
-    }
-    @SubscribeEvent public static void movePanel(net.neoforged.neoforge.client.event.InputEvent.Key event){
-        var mc=Minecraft.getInstance();
-        if(mc.screen!=null||mc.player==null||event.getAction()!=1||event.getKey()!=org.lwjgl.glfw.GLFW.GLFW_KEY_HOME
-            ||(event.getModifiers()&org.lwjgl.glfw.GLFW.GLFW_MOD_ALT)==0||current()==null)return;
-        corner=(corner+1)%4;
-        String message="Shopping list: "+new String[]{"top right","top left","bottom left","bottom right"}[corner];
-        try{java.nio.file.Files.writeString(POSITION,Integer.toString(corner));}
-        catch(java.io.IOException ex){message+=" (could not save)";}
-        mc.player.displayClientMessage(Component.literal(message),true);
-    }
     private static ItemStack held=ItemStack.EMPTY;
 
     @SubscribeEvent public static void world(RenderGuiEvent.Post e){
@@ -47,7 +35,7 @@ public final class ShoppingHud {
     // Screens draw their own background over the world HUD. Draw only once,
     // in the margin beside the container, even when the player opens storage.
     @SubscribeEvent public static void storage(ScreenEvent.Render.Post e){
-        if(e.getScreen() instanceof AbstractContainerScreen<?> screen)
+        if(e.getScreen()==Minecraft.getInstance().screen&&e.getScreen() instanceof AbstractContainerScreen<?> screen)
             draw(e.getGuiGraphics(),screen);
     }
     private static ShoppingList.Checklist current(){
@@ -107,23 +95,25 @@ public final class ShoppingHud {
             e.getToolTip().add(transferHint(slot.getItem(),slot.getItem().getCount(),count));
         }
     }
-    private record Panel(int width,int height,int margin,float scale){}
-
-    // The HUD and JEI must agree before the first frame, including after resizing.
-    static java.util.List<Rect2i> occupiedArea(){
-        var mc=Minecraft.getInstance();
-        if(!(mc.screen instanceof AbstractContainerScreen<?> screen))return java.util.List.of();
-        var checklist=current();
-        if(checklist==null)return java.util.List.of();
-        var panel=layout(checklist,screen,screen.width,screen.height);
-        int pad=2*panel.margin;
-        return java.util.List.of(new Rect2i(0,0,
-            (int)Math.ceil(panel.width*panel.scale)+pad,
-            (int)Math.ceil(panel.height*panel.scale)+pad));
+    record Panel(int width,int height,int margin,float scale){
+        int w(){return (int)Math.ceil(width*scale);}
+        int h(){return (int)Math.ceil(height*scale);}
     }
-    private static Panel layout(ShoppingList.Checklist list,AbstractContainerScreen<?> screen,int guiWidth,int guiHeight){
+    static Panel inventoryPanel(AbstractContainerScreen<?> screen){
+        var list=current();
+        return list==null?null:layout(list,screen,screen.width,screen.height);
+    }
+    static java.util.List<Rect2i> occupiedArea(){
+        if(!(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> screen))return java.util.List.of();
+        Panel p=inventoryPanel(screen);
+        if(p==null)return java.util.List.of();
+        var pos=ListPosition.inventory;
+        int m=p.margin;
+        return java.util.List.of(new Rect2i(pos.x(p,screen.width)-m,pos.y(p,screen.height)-m,p.w()+2*m,p.h()+2*m));
+    }
+    static Panel layout(ShoppingList.Checklist list,AbstractContainerScreen<?> screen,int guiWidth,int guiHeight){
         var font=Minecraft.getInstance().font;
-        int width=Math.max(124,font.width(list.project())+16);
+        int width=Math.max(124,font.width(list.project())+29);
         for(var row:list.rows())
             width=Math.max(width,35+font.width(row.name())+Math.max(font.width("deposited"),font.width(row.amount())));
         int height=25+12*list.rows().size();
@@ -154,20 +144,28 @@ public final class ShoppingHud {
         var list=current();
         if(list==null)return;
         var panel=layout(list,screen,g.guiWidth(),g.guiHeight());
-        int width=panel.width,height=panel.height,margin=panel.margin;
-        float scale=panel.scale;
+        renderList(g,list,panel,screen==null?ListPosition.game:ListPosition.inventory,screen!=null);
+    }
+    static void renderList(GuiGraphics g,ShoppingList.Checklist list,Panel panel,ListPosition.Anchor pos,boolean editable){
+        int width=panel.width,height=panel.height;
         var font=Minecraft.getInstance().font;
-        float top=screen==null&&corner>=2?g.guiHeight()-margin-height*scale:margin;
-        float left=screen==null&&(corner==0||corner==3)?g.guiWidth()-margin-width*scale:margin;
+        int top=pos.y(panel,g.guiHeight()),left=pos.x(panel,g.guiWidth());
         var pose=g.pose();
         pose.pushPose();
         try{
             pose.translate(left,top,0);
-            pose.scale(scale,scale,1);
+            pose.scale(panel.scale,panel.scale,1);
             g.fill(0,0,width,height,0xc79c7950);
             g.fill(1,1,width-1,height-1,0xee211b16);
             g.fill(2,2,width-2,17,0xeb443325);
             g.drawString(font,list.project(),7,5,0xffefd096,false);
+            if(editable){
+                int x=width-11,c=pos.pinned?0xffffc156:0xffc8b9a2;
+                g.fill(x-3,5,x+4,7,c);
+                g.fill(x-2,7,x+3,10,c);
+                g.fill(x-4,10,x+5,11,c);
+                g.fill(x,11,x+1,15,0xffeee7d9);
+            }
             int y=21;
             for(var row:list.rows()){
                 int color=row.ready()?0xff99d6a3:0xffd2c5b7;
