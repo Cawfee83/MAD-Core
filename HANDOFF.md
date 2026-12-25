@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Neo Testing • support guides and placement range.** Build Core 0.1.35 first, then Farming 0.7.161, Mining 0.7.50 and Logistics 0.1.83. Update both sides. The site packet changed. Use the shared 32-block radius for movement, saved plans and server acceptance. After saving, the kit shows a suggested count and an independent Supports toggle. Cyan columns scan down at most 16 blocks from foundation cells (Warehouse basement included, Fishing Lodge only below the eight planned pile ends). No changes to construction costs, terrain or existing required support checks.
+
+**Checks.** Java syntax parsed. Isolated stub checks passed for terrain, shrinking gaps, depth cap, basement and fishing pile ends. No full NeoForge build or in-game report yet.
+
+**Next.** In Workshop test saving and reopening at 32 blocks, rejection at 33, both overlay toggles, partial fill and a rotated Fishing Lodge in deep water.
+
+### Previous build
+
 **0.1.34 • Shopping list Shift-click.** Core only, on client and server. For an offhand list, Shift-clicking a highlighted storage stack takes up to one stack, limited by remaining demand, source stock and free main inventory space. The tooltip shows what fits. Recheck loaded kit contributions on the server and suppress same-tick repeats on just-completed rows. Compatible ordinary slots use safeTake. The optional RS 2.0.9 server hook caps destination simulation and insertion for inventory transfers, retaining RS permissions, energy and rollback. Cursor transfers stay native. Unloaded projects use the paper's most recent balance.
 
 Java parsing and isolated tests with stand-ins passed for exact and partial transfers, inventory limits, same-tick repeat, exclusions, tooltip and simulated RS extraction. Workshop compile, mixin loading and live tests pending. Try 32 of 48 planks with 64 in a chest, then repeat in an RS grid. Check that 16 transfer, the highlight clears and the source loses exactly 16. Verify startup without RS too.

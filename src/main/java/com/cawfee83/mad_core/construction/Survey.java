@@ -18,12 +18,18 @@ import com.cawfee83.mad_core.construction.ConstructionMenu.Site;
 
 /** Only remember controller addresses. Always resolve the live project before scanning. */
 public final class Survey {
+    public static final int PLACEMENT_RADIUS=32;
+    public static final int PLACEMENT_LIMIT_SQR=PLACEMENT_RADIUS*PLACEMENT_RADIUS;
+    public static final int SUPPORT_DEPTH=16;
+    record Column(BlockPos top,int depth){}
+    private final List<Column> gaps=new ArrayList<>();
+    int suggested;
     public final BlockEntity source;
     public final Set<BlockPos> blocked=new LinkedHashSet<>();
     private BlockPos low,high;
     public Survey(BlockEntity source){this.source=source;}
     public void reset(){
-        blocked.clear();low=high=null;
+        blocked.clear();gaps.clear();suggested=0;low=high=null;
     }
     public void footprint(Collection<BlockPos> cells,int floor){
         for(var p:cells){
@@ -31,6 +37,39 @@ public final class Survey {
                 new BlockPos(Math.min(low.getX(),p.getX()),floor,Math.min(low.getZ(),p.getZ()));
             high=high==null?new BlockPos(p.getX(),floor,p.getZ()):
                 new BlockPos(Math.max(high.getX(),p.getX()),floor,Math.max(high.getZ(),p.getZ()));
+        }
+    }
+    /** Only the lowest foundation cell in each column bears on terrain. */
+    public void suggest(Map<BlockPos,net.minecraft.world.level.block.state.BlockState> cells,int floor,Collection<BlockPos> marks){
+        var bases=new LinkedHashMap<BlockPos,BlockPos>();
+        cells.forEach((p,state)->{
+            if(p.getY()<=floor&&!state.isAir()&&!state.is(net.minecraft.tags.BlockTags.LEAVES)
+                &&!state.is(net.minecraft.world.level.block.Blocks.WATER))
+                bases.merge(new BlockPos(p.getX(),floor,p.getZ()),p,(a,b)->a.getY()<b.getY()?a:b);
+        });
+        suggestBelow(bases.values(),marks);
+    }
+    /** Suggestions never enter the obstruction set or the build plan. */
+    public void suggestBelow(Collection<BlockPos> bases,Collection<BlockPos> marks){
+        var level=source.getLevel();
+        if(level==null)return;
+        for(var base:bases){
+            int depth=0;
+            while(depth<SUPPORT_DEPTH){
+                var p=base.below(depth+1);
+                if(level.isOutsideBuildHeight(p)||!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p))break;
+                if(!p.equals(source.getBlockPos())&&!marks.contains(p)){
+                    var state=level.getBlockState(p);
+                    if(state.hasBlockEntity()||state.is(net.minecraft.world.level.block.Blocks.LAVA))break;
+                    if(!state.isAir()&&!state.is(net.minecraft.world.level.block.Blocks.WATER)
+                        &&!PrefabTerrain.cover(state)&&!state.getCollisionShape(level,p).isEmpty())break;
+                }
+                depth++;
+            }
+            if(depth>0){
+                gaps.add(new Column(base.below(),depth));
+                suggested+=depth;
+            }
         }
     }
     public static void pickup(ServerPlayer player,Site site){
@@ -73,8 +112,9 @@ public final class Survey {
     private Markers last;
     static void update(ServerPlayer p,Site site){
         var s=site.survey();
-        boolean show=site.valid(p)&&site.visible()&&site.status()!=ConstructionMenu.Status.REFUND&&s.low!=null;
-        var packet=new Markers(s.source.getBlockPos(),show?s.low:null,show?s.high:null,show?List.copyOf(s.blocked):List.of());
+        boolean show=site.valid(p)&&(site.visible()||site.supportsVisible())&&site.status()!=ConstructionMenu.Status.REFUND&&s.low!=null;
+        var packet=new Markers(s.source.getBlockPos(),show?s.low:null,show?s.high:null,show&&site.visible(),
+            show&&site.visible()?List.copyOf(s.blocked):List.of(),show&&site.supportsVisible()?List.copyOf(s.gaps):List.of());
         if(!packet.equals(s.last)){
             PacketDistributor.sendToPlayer(p,packet);
             s.last=packet;
@@ -98,11 +138,10 @@ public final class Survey {
             var source=level.getBlockEntity(pos);
             var resolver=source==null?null:resolvers.stream().filter(r->r.matches.test(source)).findFirst().orElse(null);
             if(resolver==null){
-                PacketDistributor.sendToPlayer(p,new Markers(pos,null,null,List.of()));
+                PacketDistributor.sendToPlayer(p,new Markers(pos,null,null,false,List.of(),List.of()));
                 continue;
             }
             addresses[kept++]=address;
-            if(source.getPersistentData().getBoolean("HideSiteMarkers"))continue;
             var site=active.computeIfAbsent(p.getUUID(),id->new HashMap<>()).computeIfAbsent(pos,k->resolver.create.apply(p,source));
             update(p,site);
         }
@@ -126,20 +165,24 @@ public final class Survey {
         events.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e)->active.clear());
     }
     private static void network(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e){
-        e.registrar("1").playToClient(Markers.TYPE,StreamCodec.ofMember(Markers::write,Markers::read),
+        e.registrar("2").playToClient(Markers.TYPE,StreamCodec.ofMember(Markers::write,Markers::read),
             (packet,ctx)->ctx.enqueueWork(()->SiteOverlay.receive(packet)));
     }
-    record Markers(BlockPos root,BlockPos low,BlockPos high,List<BlockPos> blocks) implements CustomPacketPayload {
+    record Markers(BlockPos root,BlockPos low,BlockPos high,boolean outline,List<BlockPos> blocks,List<Column> gaps) implements CustomPacketPayload {
         static final Type<Markers> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("mad_core","site_markers"));
         public Type<Markers> type(){return TYPE;}
         void write(FriendlyByteBuf b){
             b.writeBlockPos(root);b.writeBoolean(low!=null);
-            if(low!=null){b.writeBlockPos(low);b.writeBlockPos(high);b.writeCollection(blocks,(buf,pos)->buf.writeBlockPos(pos));}
+            if(low!=null){b.writeBlockPos(low);b.writeBlockPos(high);b.writeBoolean(outline);
+                b.writeCollection(blocks,(buf,pos)->buf.writeBlockPos(pos));
+                b.writeCollection(gaps,(buf,c)->{buf.writeBlockPos(c.top());buf.writeByte(c.depth());});
+            }
         }
         static Markers read(FriendlyByteBuf b){
             var root=b.readBlockPos();
-            return b.readBoolean()?new Markers(root,b.readBlockPos(),b.readBlockPos(),b.readList(buf->buf.readBlockPos())):
-                new Markers(root,null,null,List.of());
+            return b.readBoolean()?new Markers(root,b.readBlockPos(),b.readBlockPos(),b.readBoolean(),b.readList(buf->buf.readBlockPos()),
+                b.readList(buf->new Column(buf.readBlockPos(),buf.readUnsignedByte()))):
+                new Markers(root,null,null,false,List.of(),List.of());
         }
     }
 }

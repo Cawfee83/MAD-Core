@@ -6,7 +6,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
 public class ConstructionMenu extends AbstractContainerMenu {
-    public static final int MOVE = 0, INDICATORS = 1, BUILD = 2, DEPOSIT = 10, TRANSFER = 40;
+    public static final int MOVE = 0, INDICATORS = 1, BUILD = 2, SUPPORTS = 3, DEPOSIT = 10, TRANSFER = 40;
     public enum Status { CHECKING, CLEAR, BLOCKED, FOUNDATION, REFUND }
     public interface Site {
         boolean valid(Player player);
@@ -14,6 +14,7 @@ public class ConstructionMenu extends AbstractContainerMenu {
         Status status();
         Survey survey();
         String projectName();
+        default boolean supportsVisible(){return !survey().source.getPersistentData().getBoolean("HideSiteSupports");}
         default boolean visible() { return !survey().source.getPersistentData().getBoolean("HideSiteMarkers"); }
         void changed();
         void action(int button);
@@ -30,8 +31,8 @@ public class ConstructionMenu extends AbstractContainerMenu {
         this.site = site;
         viewer=inv.player;
         materials = recipe;
-        inventoryY = recipe.size() > 6 ? 146 : 110;
-        data = new SimpleContainerData(recipe.size() + 4);
+        inventoryY = recipe.size() > 6 ? 158 : 128;
+        data = new SimpleContainerData(recipe.size() + 6);
         icons = new net.minecraft.world.SimpleContainer(recipe.size());
         if (site != null) Survey.watch((net.minecraft.server.level.ServerPlayer)inv.player,site);
         refresh();
@@ -47,10 +48,14 @@ public class ConstructionMenu extends AbstractContainerMenu {
     }
     ItemStack icon(int i){return icons.getItem(i);}
     boolean visible(){return data.get(materials.size()+1)!=0;}
+    boolean supportsVisible(){return data.get(materials.size()+4)!=0;}
+    int suggested(){return data.get(materials.size()+5);}
     int blocked(){return data.get(materials.size()+2);}
     private void refresh() {
         if (site == null || !site.valid(viewer)) return;
         data.set(0, site.status().ordinal());
+        data.set(materials.size()+4,site.supportsVisible()?1:0);
+        data.set(materials.size()+5,site.survey().suggested);
         data.set(materials.size()+3,viewer.isCreative()?1:0);
         data.set(materials.size()+1,site.visible()?1:0);
         data.set(materials.size()+2,site.survey().blocked.size());
@@ -75,9 +80,10 @@ public class ConstructionMenu extends AbstractContainerMenu {
             if(!getCarried().isEmpty()||site.status()==Status.REFUND)return false;
             return ShoppingList.issue((net.minecraft.server.level.ServerPlayer)p,site.survey().source,site.projectName());
         }
-        if (button == INDICATORS && site.status()!=Status.REFUND) {
+        if ((button == INDICATORS || button == SUPPORTS) && site.status()!=Status.REFUND) {
             var source=site.survey().source;
-            source.getPersistentData().putBoolean("HideSiteMarkers",site.visible());
+            if(button==SUPPORTS)source.getPersistentData().putBoolean("HideSiteSupports",site.supportsVisible());
+            else source.getPersistentData().putBoolean("HideSiteMarkers",site.visible());
             source.setChanged();
             Survey.update((net.minecraft.server.level.ServerPlayer)p,site);
         } else if (button >= TRANSFER && button < TRANSFER + materials.size()) {

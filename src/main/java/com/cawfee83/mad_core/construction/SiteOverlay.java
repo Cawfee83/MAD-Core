@@ -37,9 +37,25 @@ public final class SiteOverlay {
         pose.pushPose();
         try{
             pose.translate(-eye.x,-eye.y,-eye.z);
+            var nearby=sites.values().stream().filter(s->!moving.contains(s.root())
+                &&s.root().closerToCenterThan(eye,64)&&mc.level.getBlockEntity(s.root())!=null).toList();
+            var fill=RenderType.debugFilledBox();
+            var faces=buffers.getBuffer(fill);
+            for(var site:nearby)for(var column:site.gaps()){
+                var p=column.top();
+                LevelRenderer.addChainedFilledBoxVertices(pose,faces,(double)p.getX(),p.getY()+1-column.depth(),p.getZ(),
+                    p.getX()+1,p.getY()+1,p.getZ()+1,.02f,.85f,1f,.2f);
+            }
+            buffers.endBatch(fill);
             var lines=buffers.getBuffer(type);
-            for(var site:sites.values()){
-                if(moving.contains(site.root())||!site.root().closerToCenterThan(eye,64)||mc.level.getBlockEntity(site.root())==null)continue;
+            for(var site:nearby)for(var column:site.gaps()){
+                for(int i=0;i<column.depth();i++)
+                    LevelRenderer.renderLineBox(pose,lines,new AABB(column.top().below(i)).deflate(.008),.08f,.94f,1f,.85f);
+            }
+            buffers.endBatch(type);
+            lines=buffers.getBuffer(type);
+            for(var site:nearby){
+                if(!site.outline())continue;
                 var a=site.low();var b=site.high();
                 LevelRenderer.renderLineBox(pose,lines,new AABB(a.getX(),a.getY()+.03,a.getZ(),b.getX()+1,a.getY()+.06,b.getZ()+1),1f,.77f,.38f,.55f);
                 for(var p:site.blocks())LevelRenderer.renderLineBox(pose,lines,new AABB(p).inflate(.01),1f,.12f,.08f,.9f);

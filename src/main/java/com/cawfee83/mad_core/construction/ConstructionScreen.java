@@ -10,7 +10,7 @@ import static com.cawfee83.mad_core.construction.ConstructionMenu.*;
 
 public class ConstructionScreen<T extends ConstructionMenu> extends AbstractContainerScreen<T> {
     private static final int GOLD = 0xffe5bd83, GREEN = 0xff91c89e, TEXT = 0xffdfd2bf;
-    private Button move, markers, build, paper;
+    private Button move, markers, supports, build, paper;
 
     public ConstructionScreen(T menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -30,6 +30,10 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
             .bounds(leftPos + 204, topPos + 3, 40, 15).build());
         paper=addRenderableWidget(Button.builder(Component.empty(),b->send(ShoppingList.BUTTON))
             .bounds(leftPos+181,topPos+2,20,18).build());
+        supports=addRenderableWidget(Button.builder(Component.empty(),b->send(SUPPORTS))
+            .bounds(leftPos+7,topPos+menu.inventoryY-62,90,16)
+            .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                "Optional cyan guides up to "+Survey.SUPPORT_DEPTH+" blocks deep. No extra materials required."))).build());
         move = button("Reposition", 7, 73, MOVE);
         markers = button("Obstructions", 83, 116, INDICATORS);
         build = button("Build", 202, 41, BUILD);
@@ -83,6 +87,10 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
             case REFUND -> "Remove the returned materials";
         };
         g.drawString(font,label,8,20,menu.ready() ? GREEN : GOLD,false);
+        if(supports.visible){
+            int n=menu.suggested();
+            g.drawString(font,n+(n==1?" block suggested":" blocks suggested"),103,menu.inventoryY-58,0xff59ebf7,false);
+        }
         g.drawString(font,"Empty kit • Sneak + right-click controller",8,menu.inventoryY-39,TEXT,false);
     }
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
@@ -91,6 +99,8 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         paper.visible=!refund;
         paper.active=free;
         move.active = free && !refund && menu.status() != Status.FOUNDATION;
+        supports.visible=menu.status()==Status.CLEAR||menu.status()==Status.BLOCKED;
+        supports.setMessage(Component.literal("Supports: "+(menu.supportsVisible()?"ON":"OFF")));
         markers.active = !refund;
         markers.setMessage(Component.literal("Obstructions: "+(menu.visible()?"ON":"OFF")));
         build.active = free && menu.ready();
