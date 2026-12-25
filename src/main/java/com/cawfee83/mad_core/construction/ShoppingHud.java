@@ -2,6 +2,7 @@ package com.cawfee83.mad_core.construction;
 
 import com.cawfee83.mad_core.MadCore;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -92,16 +93,28 @@ public final class ShoppingHud {
         int count=missing(e.getItemStack());
         if(count>0&&slot.mayPickup(mc.player))e.getToolTip().add(hint(count));
     }
-    private static void draw(GuiGraphics g,AbstractContainerScreen<?> screen){
-        var list=current();
-        if(list==null)return;
+    private record Panel(int width,int height,int margin,float scale){}
+
+    // The HUD and JEI must agree before the first frame, including after resizing.
+    static java.util.List<Rect2i> occupiedArea(){
+        var mc=Minecraft.getInstance();
+        if(!(mc.screen instanceof AbstractContainerScreen<?> screen))return java.util.List.of();
+        var checklist=current();
+        if(checklist==null)return java.util.List.of();
+        var panel=layout(checklist,screen,screen.width,screen.height);
+        int pad=2*panel.margin;
+        return java.util.List.of(new Rect2i(0,0,
+            (int)Math.ceil(panel.width*panel.scale)+pad,
+            (int)Math.ceil(panel.height*panel.scale)+pad));
+    }
+    private static Panel layout(ShoppingList.Checklist list,AbstractContainerScreen<?> screen,int guiWidth,int guiHeight){
         var font=Minecraft.getInstance().font;
         int width=Math.max(124,font.width(list.project())+16);
         for(var row:list.rows())
             width=Math.max(width,35+font.width(row.name())+Math.max(font.width("deposited"),font.width(row.amount())));
         int height=25+12*list.rows().size();
         int margin=screen==null?6:3;
-        float scale=Math.min(1f,(g.guiHeight()-2f*margin)/height);
+        float scale=Math.min(1f,(guiHeight-2f*margin)/height);
         if(screen!=null){
             // Keep the right margin free for JEI. Fit beside the menu or above
             // it, whichever leaves more space for the checklist.
@@ -111,9 +124,9 @@ public final class ShoppingHud {
                 if(child instanceof RecipeBookComponent book&&book.isVisible()){
                     // Vanilla centers the 147 x 166 book on narrow screens
                     // and shifts it left by 86 on wide screens. Include tabs.
-                    int bookLeft=(g.guiWidth()-147)/2-(g.guiWidth()>=379?86:0);
+                    int bookLeft=(guiWidth-147)/2-(guiWidth>=379?86:0);
                     side=Math.min(side,bookLeft-30);
-                    top=Math.min(top,(g.guiHeight()-166)/2);
+                    top=Math.min(top,(guiHeight-166)/2);
                     break;
                 }
             }
@@ -121,6 +134,15 @@ public final class ShoppingHud {
             // Very wide modded menus can leave neither margin usable.
             scale=Math.min(scale,Math.max(0.45f,fit));
         }
+        return new Panel(width,height,margin,scale);
+    }
+    private static void draw(GuiGraphics g,AbstractContainerScreen<?> screen){
+        var list=current();
+        if(list==null)return;
+        var panel=layout(list,screen,g.guiWidth(),g.guiHeight());
+        int width=panel.width,height=panel.height,margin=panel.margin;
+        float scale=panel.scale;
+        var font=Minecraft.getInstance().font;
         float left=screen==null?g.guiWidth()-margin-width*scale:margin;
         var pose=g.pose();
         pose.pushPose();
