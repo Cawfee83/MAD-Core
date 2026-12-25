@@ -1,8 +1,10 @@
 # MAD: Core
 
+[NeoForge 1.21.1 • 0.1.36 release notes](RELEASE_NOTES.md)
+
 Shared infrastructure for Modular Automated Design. Go MAD with Minecraft.
 
-Target: Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Initial foundation only; no Mining or Farming dependency yet.
+Target: Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Core can be installed independently.
 
 Build with Gradle 8.8 (`gradle build`). A Gradle wrapper can be copied from MAD-Mining locally, including its binary wrapper JAR.
 
