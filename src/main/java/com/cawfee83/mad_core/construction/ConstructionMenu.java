@@ -13,6 +13,7 @@ public class ConstructionMenu extends AbstractContainerMenu {
         ConstructionKit kit();
         Status status();
         Survey survey();
+        String projectName();
         default boolean visible() { return !survey().source.getPersistentData().getBoolean("HideSiteMarkers"); }
         void changed();
         void action(int button);
@@ -70,6 +71,10 @@ public class ConstructionMenu extends AbstractContainerMenu {
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
     @Override public boolean clickMenuButton(Player p, int button) {
         if (site == null || !site.valid(p)) return false;
+        if(button==ShoppingList.BUTTON){
+            if(!getCarried().isEmpty()||site.status()==Status.REFUND)return false;
+            return ShoppingList.issue((net.minecraft.server.level.ServerPlayer)p,site.survey().source,site.projectName());
+        }
         if (button == INDICATORS && site.status()!=Status.REFUND) {
             var source=site.survey().source;
             source.getPersistentData().putBoolean("HideSiteMarkers",site.visible());

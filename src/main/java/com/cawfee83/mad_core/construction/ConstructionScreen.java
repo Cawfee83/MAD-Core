@@ -10,7 +10,7 @@ import static com.cawfee83.mad_core.construction.ConstructionMenu.*;
 
 public class ConstructionScreen<T extends ConstructionMenu> extends AbstractContainerScreen<T> {
     private static final int GOLD = 0xffe5bd83, GREEN = 0xff91c89e, TEXT = 0xffdfd2bf;
-    private Button move, markers, build;
+    private Button move, markers, build, paper;
 
     public ConstructionScreen(T menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -28,6 +28,8 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         super.init();
         addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
             .bounds(leftPos + 204, topPos + 3, 40, 15).build());
+        paper=addRenderableWidget(Button.builder(Component.empty(),b->send(ShoppingList.BUTTON))
+            .bounds(leftPos+181,topPos+2,20,18).build());
         move = button("Reposition", 7, 73, MOVE);
         markers = button("Obstructions", 83, 116, INDICATORS);
         build = button("Build", 202, 41, BUILD);
@@ -67,7 +69,12 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
         }
     }
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font,title,8,7,GOLD,false);
+        float scale=Math.min(1f,169f/Math.max(1,font.width(title)));
+        g.pose().pushPose();
+        g.pose().translate(8,7,0);
+        g.pose().scale(scale,scale,1);
+        g.drawString(font,title,0,0,GOLD,false);
+        g.pose().popPose();
         String label = switch (menu.status()) {
             case CHECKING -> "Checking site…";
             case CLEAR -> menu.ready() ? "Ready for construction" : "Hover here for missing materials";
@@ -81,11 +88,20 @@ public class ConstructionScreen<T extends ConstructionMenu> extends AbstractCont
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
         boolean refund = menu.status() == Status.REFUND;
         boolean free = menu.getCarried().isEmpty();
+        paper.visible=!refund;
+        paper.active=free;
         move.active = free && !refund && menu.status() != Status.FOUNDATION;
         markers.active = !refund;
         markers.setMessage(Component.literal("Obstructions: "+(menu.visible()?"ON":"OFF")));
         build.active = free && menu.ready();
         super.render(g,mx,my,partial);
+        if(paper.visible){
+            g.renderFakeItem(new ItemStack(net.minecraft.world.item.Items.PAPER),paper.getX()+2,paper.getY()+1);
+            if(paper.isHovered()){
+                g.renderTooltip(font,Component.literal("Create or update shopping list"),mx,my);
+                return;
+            }
+        }
         int i = hovered(mx,my);
         if(!refund&&!menu.ready()&&mx>=leftPos+6&&mx<leftPos+imageWidth-6&&my>=topPos+18&&my<topPos+31){
             var lines=new java.util.ArrayList<Component>();

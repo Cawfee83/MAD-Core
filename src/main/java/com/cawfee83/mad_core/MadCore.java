@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public final class MadCore {
     public static final String MOD_ID = "mad_core";
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MOD_ID);
+    public static final DeferredHolder<Item,Item> SHOPPING_LIST=ITEMS.register("shopping_list",com.cawfee83.mad_core.construction.ShoppingList::new);
     public static final DeferredHolder<Item, Item> SPEED_UPGRADE = ITEMS.register("speed_upgrade", () -> new Item(new Item.Properties()));
     public static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MOD_ID);
     public static final DeferredHolder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.Block> FOUNDATION = BLOCKS.register("corner_foundation", CornerFoundationBlock::new);
