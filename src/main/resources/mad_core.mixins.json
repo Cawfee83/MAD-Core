@@ -3,7 +3,10 @@
   "minVersion": "0.8",
   "package": "com.cawfee83.mad_core.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "ShoppingMoveMixin",
+    "RsShoppingMoveMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

@@ -5,11 +5,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.inventory.ResultSlot;
-import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
@@ -67,10 +62,10 @@ public final class ShoppingHud {
     private static boolean storageMenu(AbstractContainerScreen<?> screen){
         return !(screen instanceof InventoryScreen||screen instanceof CreativeModeInventoryScreen);
     }
-    private static boolean eligible(Slot slot){
-        return slot!=null&&slot.isActive()&&!(slot.container instanceof Inventory)
-            &&!(slot.container instanceof CraftingContainer)&&!(slot.container instanceof ResultContainer)
-            &&!(slot instanceof ResultSlot)&&slot.hasItem();
+    public static Component transferHint(ItemStack stack,long stock,int missing){
+        int n=ShoppingTransfer.capacity(Minecraft.getInstance().player,stack,stock,missing);
+        return n>0?Component.literal("Shift-click to take "+n).withStyle(ChatFormatting.AQUA)
+            :Component.literal("Inventory full").withStyle(ChatFormatting.RED);
     }
     // NeoForge has translated the foreground pose to the menu's top-left.
     @SubscribeEvent public static void slots(ContainerScreenEvent.Render.Foreground e){
@@ -79,7 +74,7 @@ public final class ShoppingHud {
         var checklist=current();
         if(checklist==null)return;
         for(var slot:screen.getMenu().slots){
-            if(eligible(slot)&&checklist.missing(slot.getItem())>0&&slot.mayPickup(Minecraft.getInstance().player))
+            if(ShoppingTransfer.eligible(slot)&&checklist.missing(slot.getItem())>0&&slot.mayPickup(Minecraft.getInstance().player))
                 mark(e.getGuiGraphics(),slot.x,slot.y);
         }
     }
@@ -89,9 +84,12 @@ public final class ShoppingHud {
             ||!storageMenu(screen)||current()==null)return;
         var slot=screen.getSlotUnderMouse();
         // Never append to a recipe browser's independent tooltip.
-        if(!eligible(slot)||!ItemStack.isSameItemSameComponents(slot.getItem(),e.getItemStack()))return;
+        if(!ShoppingTransfer.eligible(slot)||!ItemStack.isSameItemSameComponents(slot.getItem(),e.getItemStack()))return;
         int count=missing(e.getItemStack());
-        if(count>0&&slot.mayPickup(mc.player))e.getToolTip().add(hint(count));
+        if(count>0&&slot.mayPickup(mc.player)){
+            e.getToolTip().add(hint(count));
+            e.getToolTip().add(transferHint(slot.getItem(),slot.getItem().getCount(),count));
+        }
     }
     private record Panel(int width,int height,int margin,float scale){}
 

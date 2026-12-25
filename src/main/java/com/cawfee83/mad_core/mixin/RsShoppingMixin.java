@@ -41,6 +41,9 @@ public abstract class RsShoppingMixin {
         if(count==0)return original;
         var lines=new ArrayList<>(original);
         lines.add(ShoppingHud.hint(count));
+        var menu=((AbstractGridScreen<?>)(Object)this).getMenu();
+        lines.add(ShoppingHud.transferHint(((ItemGridResource)resource).getItemStack(),
+            resource.getAmount(menu.getRepository()),count));
         return lines;
     }
 }

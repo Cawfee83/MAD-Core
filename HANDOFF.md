@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**0.1.34 • Shopping list Shift-click.** Core only, on client and server. For an offhand list, Shift-clicking a highlighted storage stack takes up to one stack, limited by remaining demand, source stock and free main inventory space. The tooltip shows what fits. Recheck loaded kit contributions on the server and suppress same-tick repeats on just-completed rows. Compatible ordinary slots use safeTake. The optional RS 2.0.9 server hook caps destination simulation and insertion for inventory transfers, retaining RS permissions, energy and rollback. Cursor transfers stay native. Unloaded projects use the paper's most recent balance.
+
+Java parsing and isolated tests with stand-ins passed for exact and partial transfers, inventory limits, same-tick repeat, exclusions, tooltip and simulated RS extraction. Workshop compile, mixin loading and live tests pending. Try 32 of 48 planks with 64 in a chest, then repeat in an RS grid. Check that 16 transfer, the highlight clears and the source loses exactly 16. Verify startup without RS too.
+
+### Previous build
+
 **0.1.33 • JEI bookmarks.** The player's 0.1.32 greenhouse list covered JEI's left bookmark controls in a large chest. Core now supplies a padded exclusion rectangle from the actual scaled HUD layout through JEI's optional global GUI handler. No area when hidden, unequipped or outside a container. Build Core only.
 
 Java parsing, simulated greenhouse layout, resizing, F1, removal and isolated shortage checks passed. Workshop build and live JEI verification pending. Open a double chest with a bookmarked recipe and verify the favorites and page buttons clear the list and reclaim space on unequip.

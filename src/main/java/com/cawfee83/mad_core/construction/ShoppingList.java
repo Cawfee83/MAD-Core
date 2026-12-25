@@ -95,6 +95,9 @@ public final class ShoppingList extends Item {
     }
     @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){
         if(!(entity instanceof ServerPlayer player)||player.tickCount%10!=0)return;
+        refresh(stack,level);
+    }
+    static void refresh(ItemStack stack,Level level){
         var tag=read(stack);
         var design=designs.get(tag.getString("Design"));
         if(design==null||!tag.hasUUID(ID)){stack.setCount(0);return;}
