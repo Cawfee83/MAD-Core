@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Testing 0.1.41 • Cow Barn dashboard pilot**
+
+Dashboard adds pixel icons, beveled keys, heading and segmented indicators. Only Farming 0.7.181 opts in. Leave Guardians and other modules unchanged. Java parse and isolated widget checks passed. ModDev unavailable here, no live test. Next, open a powered Cow Barn, change herd limits, check Zones and verify the Worker preview.
+
+## Previous checkpoint
+
 **Testing 0.1.40 • Opt-in controller UI**
 
 Only Guardians 0.1.7 uses MadControllerScreen and ControllerUi. Preserve existing WorkerCard and other controller layouts until the player approves the pilot. Shared walnut surface, bronze borders, icon buttons, tabs, worker preview, schedule and portrait shortcut. Regenerate with java tools/Walnut.java. Java parse and simulated screen state tests passed with stand-ins. ModDev unavailable here. Next, test a powered caretaker cottage and click the footer portrait to check live Hazel and the highlighted shift.
