@@ -2,6 +2,10 @@
 
 ## Resume here
 
+Testing 0.1.46 • Share Cow Barn dashboard and stock panel with per-item edits, search, progress and toggles. Java syntax verified. Run Workshop and check in game.
+
+## Previous checkpoint
+
 Testing 0.1.45 • QuantityArrows shared client widget. Click or scroll on arrows only, Shift ×8. Keep help off editable controls. Stub interaction tests passed. Java syntax passed. ModDev 2.0.107 unavailable here. Run Workshop and check in game.
 
 ## Previous checkpoint

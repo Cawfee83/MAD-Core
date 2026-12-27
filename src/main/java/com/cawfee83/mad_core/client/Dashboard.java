@@ -11,6 +11,14 @@ import static com.cawfee83.mad_core.client.ControllerUi.*;
 public final class Dashboard {
     private Dashboard(){}
     public enum Icon {
+        TREE("....g....","...ggg...","..ggggg..","...ggg...","..ggggg..",".ggggggg.","....b....","....b....","...bbb..."),
+        CROP("......yy.","...y.yy..","..yybyy..","..yyby...","...byyy..","..b.gg...","gbgg.....",".b.......","b........"),
+        FISH(".........","..aaaa..a",".awaaaaaa","aakaaaaa.","aaaaaaa..",".aaaaaaa.","..aaaa..a",".........","........."),
+        PICK("..sssss..",".....sss.",".....bss.","....b..s.","...b...s.","..b....s.",".b.......","b........","........."),
+        CRATE("bbbbbbbbb","byyyyyyyb","bbbyyybbb","bybbybbyb","byybbbyyb","bybbybbyb","bbbyyybbb","byyyyyyyb","bbbbbbbbb"),
+        SHEEP(".wwwwwww.","wwwwwwwww","wwbbbbbbw","wbbbbbbbw","wkwwbwwkw","wbbbbbbbw",".wpppppw.","..wpppw..","...www..."),
+        PIG("pp.....pp","ppppppppp","ppppppppp","pwkpppkwp","ppppppppp","ppbbbbbpp","ppbkbkbpp","ppbbbbbpp","ppppppppp"),
+        HEN("..ooo....",".wwwwwww.",".wwwwwww.",".wkwwwkw.",".wwyyyww.",".wyyyyyw.",".wwwwwww.","...ooo...","...ooo..."),
         COW("b.......b","bbwwwwwbb",".wkkwwwk.",".wkwwwkk.",".wkwkwkw.",".wwwwwww.",".wpppppw.",".pkpppkp.",".ppppppp."),
         HOME("....o....","...ooo...","..ooooo..",".ooooooo.","oooowwooo",".wwwwwww.",".wwbbbww.",".wwbbbww.",".wwbbbww."),
         FENCE(".........",".w..w..w.",".w..w..w.","wwwwwwwww",".w..w..w.","wwwwwwwww",".w..w..w.",".w..w..w.","........."),
@@ -39,6 +47,58 @@ public final class Dashboard {
                 }
             }
         }
+    }
+    public static void frame(GuiGraphics g,int x,int y,int w,int h){
+        g.fill(x,y,x+w,y+h,INK);
+        wood(g,x,y+44,w,h-73);
+        wood(g,x,y+h-28,w,28);
+    }
+    public static void footer(GuiGraphics g,Font font,int y,String worker,String badge){
+        inset(g,7,y,179,20);
+        Icon.PERSON.draw(g,13,y+5);
+        line(g,font,worker,28,y+6,152,TEXT);
+        box(g,190,y,103,20,0xff528239,0xff24391d,0xff1d3616);
+        Icon.RUN.draw(g,196,y+5);
+        line(g,font,badge,211,y+6,78,GREEN);
+    }
+    public static Icon symbol(String label){
+        return switch(label){
+            case "Overview","Edit Home Zone"->Icon.HOME;
+            case "Zones","Levels"->Icon.FENCE;
+            case "Stock","Stats"->Icon.STOCK;
+            case "Upgrades","Adv.","Remove Speed Upgrade"->Icon.GEAR;
+            case "Worker","Couriers"->Icon.PERSON;
+            case "Storage","Supplies"->Icon.CRATE;
+            case "Colors","Edit Work Zone"->Icon.PEN;
+            case "Show Zones"->Icon.EYE;
+            case "Scan Pen","Survey"->Icon.SCAN;
+            default->null;
+        };
+    }
+    public static Key tab(int x,int y,int i,int count,String label,Runnable run){
+        int[] edges=switch(count){
+            case 4->new int[]{4,78,151,224,297};
+            case 5->new int[]{4,68,121,173,239,297};
+            case 6->new int[]{4,59,106,150,208,256,297};
+            default->throw new IllegalArgumentException("Expected 4 to 6 tabs");
+        };
+        return new Key(x+edges[i],y+23,edges[i+1]-edges[i]-1,20,label,symbol(label),true,run);
+    }
+    public static void worker(GuiGraphics g,Font f,WorkerPortrait.Look look,String name,String activity,String job,net.minecraft.world.item.Item icon){
+        WorkerCard.draw(g,f,8,49,284,30,look,name,activity,TEXT);
+        var level=Minecraft.getInstance().level;
+        long time=level==null?0:level.getDayTime()%24000;
+        int shift=time<12200?0:time<15000?1:2;
+        g.pose().pushPose();g.pose().translate(-90,3,0);
+        var items=new net.minecraft.world.item.Item[]{icon,net.minecraft.world.item.Items.BOOK,net.minecraft.world.item.Items.RED_BED};
+        String[] times={"06:00","18:12","21:00"},tasks={job,"Rest at home","Sleep"};
+        for(int i=0;i<3;i++)scheduleRow(g,f,new net.minecraft.world.item.ItemStack(items[i]),i,times[i],tasks[i],shift);
+        g.pose().popPose();
+        line(g,f,"DAILY",223,94,65,ORANGE);
+        line(g,f,"SCHEDULE",223,106,65,ORANGE);
+        int start=shift==0?0:shift==1?12200:15000;
+        meter(g,8,166,284,9,(time-start)/(double)((shift==0?12200:shift==1?15000:24000)-start),ORANGE);
+        line(g,f,"Worker name",10,183,200,MUTED);
     }
     public static void segments(GuiGraphics g,int x,int y,int n,int count,int pitch){
         for(int i=0;i<count;i++){
@@ -95,6 +155,12 @@ public final class Dashboard {
                 return;
             }
             int pad=icon==null?0:12;
+            if(tab&&f.width(s)+pad+4>width){
+                float scale=Math.min(1f,(width-pad-4f)/Math.max(1,f.width(s)));
+                if(icon!=null)icon.draw(g,x+2,mid-1);
+                g.pose().pushPose();g.pose().translate(x+pad+2,mid+(1-scale)*4,0);
+                g.pose().scale(scale,scale,1);g.drawString(f,s,0,0,fg,false);g.pose().popPose();return;
+            }
             int left=x+Math.max(2,(width-f.width(s)-pad)/2);
             if(icon!=null)icon.draw(g,left,mid-1);
             line(g,f,s,left+pad,mid,x+width-left-pad-2,fg);
