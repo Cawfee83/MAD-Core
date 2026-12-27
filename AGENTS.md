@@ -10,7 +10,7 @@ Preserve the working preferences and the reasons behind design decisions when re
 
 ## NeoForge working agreement
 
-Use `fix/corner-foundation-occlusion` for this line of work. Check the live head and installed Neo Testing version before changing code. Workshop version columns show local JARs. Keep tests small and give one concrete setup and expected result. Record isolated checks separately from the player's in-game observations.
+Use `development` for ongoing changes and Workshop testing. Promote verified commits to `main`. Check the live head and installed Neo Testing version before changing code. Workshop version columns show local JARs. Keep tests small and give one concrete setup and expected result. Record isolated checks separately from the player's in-game observations.
 
 Core owns WorkerPack and CargoScreen. Keep client registration client-only, use live copies with server-side access checks, and preserve 2-slot courier, 9-slot resident and 27-slot miner layouts. Check downstream dependency versions when changing shared APIs.
 

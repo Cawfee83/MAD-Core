@@ -2,6 +2,9 @@
 
 ## Resume here
 
+Use `development` for ongoing changes and Workshop testing. Promote verified commits to `main`. Check the MAD build workflow before sending a build to Workshop.
+
+
 Testing 0.1.46 • Share Cow Barn dashboard and stock panel with per-item edits, search, progress and toggles. Java syntax verified. Run Workshop and check in game.
 
 ## Previous checkpoint
@@ -52,7 +55,7 @@ HUD Position opens a sample list in construction kits without an offhand item. D
 
 ### Prior release notes
 
-**CurseForge preparation • NeoForge 1.21.1.** See RELEASE_NOTES.md. Core 0.1.36, Farming 0.7.162, Mining 0.7.51 and Logistics 0.1.84 (first public beta). Code snapshot 1b53958c3c on `fix/corner-foundation-occlusion`. Utilities unchanged. No upload or publication.
+**CurseForge preparation • NeoForge 1.21.1.** See RELEASE_NOTES.md. Core 0.1.36, Farming 0.7.162, Mining 0.7.51 and Logistics 0.1.84 (first public beta). Code snapshot 1b53958c3c on `development`. Utilities unchanged. No upload or publication.
 
 **In game.** Player confirmed cyan guides through water, stopping above a tunnel and returning after a block was removed. Exact installed builds unverified.
 
@@ -186,7 +189,7 @@ Java 21 isolated checks passed for scheduling fairness (120 contenders), separat
 
 **0.1.13 • Workshop test pending.** Preserve user lore. Check Corner Foundation and Speed Upgrade, then verify silent recipe discovery on login. Survival crafting passed with 0.1.11 before the recipe book change.
 
-**MAD Core 0.1.12** on `fix/corner-foundation-occlusion` • NeoForge 1.21.1 • Java 21. Workshop test pending.
+**MAD Core 0.1.12** on `development` • NeoForge 1.21.1 • Java 21. Workshop test pending.
 
 **Next test** — Log into an existing world without JEI or Toast Control. Open a crafting table with Show All and verify MAD recipes appear without unlock toasts. Rejoin and check for repeats. The login handler compiled against NeoForge classes with bus stubs. Survival crafting passed on Core 0.1.11, Farming 0.7.55 and Mining 0.7.22 for Core corners and the Farmstead, Composter and Mining controllers.
 
