@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Testing 0.1.40 • Opt-in controller UI**
+
+Only Guardians 0.1.7 uses MadControllerScreen and ControllerUi. Preserve existing WorkerCard and other controller layouts until the player approves the pilot. Shared walnut surface, bronze borders, icon buttons, tabs, worker preview, schedule and portrait shortcut. Regenerate with java tools/Walnut.java. Java parse and simulated screen state tests passed with stand-ins. ModDev unavailable here. Next, test a powered caretaker cottage and click the footer portrait to check live Hazel and the highlighted shift.
+
+## Previous checkpoint
+
 **Testing 0.1.39 • Shared worker portraits and live activity**
 
 Reusable client WorkerCard for role atlas portraits, 64px skins and bounded name/activity lines. Use it for new worker overviews. Build with Core 0.1.39. Java source parse and isolated card bounds checks passed. Full build and gameplay unverified. Next, open Overview during active work and check the name, activity and nearby controls.
