@@ -2,6 +2,10 @@
 
 ## Resume here
 
+Testing 0.1.45 • QuantityArrows shared client widget. Click or scroll on arrows only, Shift ×8. Keep help off editable controls. Stub interaction tests passed. Java syntax passed. ModDev 2.0.107 unavailable here. Run Workshop and check in game.
+
+## Previous checkpoint
+
 Testing 0.1.44 • Shared optional WorkerStock rack counts, totals, local Keep. Isolated fallback/cache tests passed. Full Gradle blocked by missing ModDev 2.0.107.
 
 ## Previous checkpoint
