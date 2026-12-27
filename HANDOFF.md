@@ -2,6 +2,10 @@
 
 ## Resume here
 
+Testing 0.1.44 • Shared optional WorkerStock rack counts, totals, local Keep. Isolated fallback/cache tests passed. Full Gradle blocked by missing ModDev 2.0.107.
+
+## Previous checkpoint
+
 Testing 0.1.43 • QuantityScroll uses Shift ×8 for whole steps, including arrow clicks. Run tools/QuantityScrollTest.java with assertions enabled.
 
 ## Previous checkpoint
