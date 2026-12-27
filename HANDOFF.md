@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Testing 0.1.39 • Shared worker portraits and live activity**
+
+Reusable client WorkerCard for role atlas portraits, 64px skins and bounded name/activity lines. Use it for new worker overviews. Build with Core 0.1.39. Java source parse and isolated card bounds checks passed. Full build and gameplay unverified. Next, open Overview during active work and check the name, activity and nearby controls.
+
+## Previous checkpoint
+
 **Testing 0.1.38 • Drag and pin shopping lists independently per view**
 
 HUD Position opens a sample list in construction kits without an offhand item. Drag the title, right-click to reset or click the tack to lock. Gameplay and inventory each save relative position and pin state. Existing corner preference migrates. JEI bounds follow the inventory panel. Build with Core 0.1.38.
