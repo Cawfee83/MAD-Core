@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Testing 0.1.42 • Click-to-edit Cow Barn stock**
+
+QuantityScroll routes fractional wheel input using a stable item/field key. Only Farming 0.7.182 opts in. Click and hover to adjust by 1 or Shift by 5. Scrolling elsewhere releases capture. Enter or another click saves, Escape cancels. Java parse, Core assertions and simulated 30-row table passed. ModDev unavailable here. Next, test a quantity, scroll off it and press Escape to verify no write.
+
+## Previous checkpoint
+
 **Testing 0.1.41 • Cow Barn dashboard pilot**
 
 Dashboard adds pixel icons, beveled keys, heading and segmented indicators. Only Farming 0.7.181 opts in. Leave Guardians and other modules unchanged. Java parse and isolated widget checks passed. ModDev unavailable here, no live test. Next, open a powered Cow Barn, change herd limits, check Zones and verify the Worker preview.
