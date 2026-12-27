@@ -44,7 +44,7 @@ public final class QuantityScroll {
         quantityRemainder=accumulate(quantityRemainder,delta);
         int steps=(int)quantityRemainder;
         quantityRemainder-=steps;
-        return (int)Math.clamp((long)current+(long)steps*(shift?5:1),0L,(long)max);
+        return (int)Math.clamp((long)current+(long)steps*(shift?8:1),0L,(long)max);
     }
 
     public int list(int offset,int total,int visible,double delta){

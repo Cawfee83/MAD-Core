@@ -2,6 +2,10 @@
 
 ## Resume here
 
+Testing 0.1.43 • QuantityScroll uses Shift ×8 for whole steps, including arrow clicks. Run tools/QuantityScrollTest.java with assertions enabled.
+
+## Previous checkpoint
+
 **Testing 0.1.42 • Click-to-edit Cow Barn stock**
 
 QuantityScroll routes fractional wheel input using a stable item/field key. Only Farming 0.7.182 opts in. Click and hover to adjust by 1 or Shift by 5. Scrolling elsewhere releases capture. Enter or another click saves, Escape cancels. Java parse, Core assertions and simulated 30-row table passed. ModDev unavailable here. Next, test a quantity, scroll off it and press Escape to verify no write.

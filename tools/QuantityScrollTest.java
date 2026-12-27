@@ -8,7 +8,7 @@ class QuantityScrollTest {
         s.begin(7);
         assert !s.captures(8,true) && !s.captures(7,false);
         assert s.adjust(7,true,120,500,1,false)==121;
-        assert s.adjust(7,true,120,500,-1,true)==115;
+        assert s.adjust(7,true,120,500,-1,true)==112;
         assert s.adjust(7,true,1,500,-1,true)==0;
         assert s.adjust(7,true,499,500,1,true)==500;
         assert s.adjust(7,true,5,500,.5,false)==5;
