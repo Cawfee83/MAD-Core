@@ -36,6 +36,18 @@ public class WorkerGroundNavigation extends GroundPathNavigation {
     }
 
     public static class WorkerNodes extends WalkNodeEvaluator {
+        private BlockGetter region;
+
+        @Override public void prepare(net.minecraft.world.level.PathNavigationRegion region, Mob worker) {
+            super.prepare(region, worker);
+            this.region = region;
+        }
+
+        @Override public void done() {
+            super.done();
+            region = null;
+        }
+
         @Override public int getNeighbors(Node[] out, Node from) {
             int count = super.getNeighbors(out, from), kept = 0;
             boolean checked = false;
@@ -45,10 +57,10 @@ public class WorkerGroundNavigation extends GroundPathNavigation {
                 if (next.y > from.y) {
                     // Read only the pathfinding region. Never load chunks for a snow check.
                     if (!checked) {
-                        bottom = snowFloor(level, new BlockPos(from.x, from.y, from.z));
+                        bottom = snowFloor(region, new BlockPos(from.x, from.y, from.z));
                         checked = true;
                     }
-                    double top = snowFloor(level, new BlockPos(next.x, next.y, next.z));
+                    double top = snowFloor(region, new BlockPos(next.x, next.y, next.z));
                     if (!Double.isNaN(bottom) || !Double.isNaN(top)) {
                         if (next.x != from.x && next.z != from.z) continue;
                         double rise = (Double.isNaN(top) ? next.y : top)
