@@ -2,6 +2,8 @@
 
 ## Resume here
 
+0.1.49 • Standardize controller overview panels, statistics, meter and job status on Cow Barn. Check the overview at GUI scale 2 after CI.
+
 0.1.48 • Capture the active path region during evaluator preparation and release it after each search. Test in Workshop after CI.
 
 

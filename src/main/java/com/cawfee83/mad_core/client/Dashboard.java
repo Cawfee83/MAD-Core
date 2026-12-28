@@ -10,6 +10,26 @@ import static com.cawfee83.mad_core.client.ControllerUi.*;
 /** Native scale controller widgets. All art is drawn on the GUI pixel grid. */
 public final class Dashboard {
     private Dashboard(){}
+
+    /** Cow Barn overview. Draw behind the widgets, then draw labels in local coordinates. */
+    public static void overview(GuiGraphics g,int x,int y){
+        inset(g,x+5,y+46,165,125);
+        inset(g,x+172,y+46,123,125);
+        inset(g,x+5,y+173,290,39);
+    }
+    public static void job(GuiGraphics g,Font f,String status,int color){
+        line(g,f,"JOB STATUS",12,180,270,GOLD);
+        line(g,f,status,12,195,277,color);
+    }
+    public static void stat(GuiGraphics g,Font f,int row,String label,Object value,int color){
+        String s=String.valueOf(value);
+        int y=53+14*row,w=Math.min(83,f.width(s));
+        line(g,f,label,179,y,104-w,TEXT);
+        line(g,f,s,287-w,y,w,color);
+    }
+    public static void progress(GuiGraphics g,double fraction,int color){
+        meter(g,178,136,111,9,Math.max(0,Math.min(1,fraction)),color);
+    }
     public enum Icon {
         TREE("....g....","...ggg...","..ggggg..","...ggg...","..ggggg..",".ggggggg.","....b....","....b....","...bbb..."),
         CROP("......yy.","...y.yy..","..yybyy..","..yyby...","...byyy..","..b.gg...","gbgg.....",".b.......","b........"),

@@ -28,8 +28,8 @@ public abstract class MadControllerScreen<M extends AbstractContainerMenu> exten
         this.emblem=emblem;
         this.workerTab=workerTab;
         tabs=List.of(pages);
-        imageWidth=316;
-        imageHeight=222;
+        imageWidth=300;
+        imageHeight=246;
     }
     protected abstract boolean powered();
     protected abstract String worker();
@@ -52,14 +52,12 @@ public abstract class MadControllerScreen<M extends AbstractContainerMenu> exten
         super.init();
         buttons.clear();
         for(int i=0;i<tabs.size();i++){
-            int index=i,x=4+308*i/tabs.size();
-            Tab tab=tabs.get(i);
-            var button=addRenderableWidget(new Dashboard.Key(leftPos+x,topPos+25,4+308*(i+1)/tabs.size()-x-1,20,
-                tab.label(),Dashboard.symbol(tab.label()),true,()->select(index)));
+            int index=i;
+            var button=addRenderableWidget(Dashboard.tab(leftPos,topPos,i,tabs.size(),tabs.get(i).label(),()->select(index)));
             button.active=i!=page;
             buttons.add(button);
         }
-        var portrait=addRenderableWidget(new Button(leftPos+15,topPos+198,179,20,Component.literal("Worker"),
+        var portrait=addRenderableWidget(new Button(leftPos+7,topPos+222,179,20,Component.literal("Worker"),
             b->select(workerTab),supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partial){
             }
@@ -69,12 +67,12 @@ public abstract class MadControllerScreen<M extends AbstractContainerMenu> exten
 
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my){
         int x=leftPos,y=topPos;
-        g.fill(x-1,y-1,x+317,y+223,INK);
-        Dashboard.frame(g,x,y,316,222);
+        g.fill(x-1,y-1,x+301,y+247,INK);
+        Dashboard.frame(g,x,y,300,246);
         g.pose().pushPose();g.pose().translate(x,y,0);
-        Dashboard.heading(g,font,Dashboard.Icon.HOME,title.getString(),powered(),316);
-        g.pose().translate(8,0,0);
-        Dashboard.footer(g,font,198,worker(),badge());
+        Dashboard.heading(g,font,Dashboard.Icon.HOME,title.getString(),powered(),300);
+        if(page==0)Dashboard.overview(g,0,0);
+        Dashboard.footer(g,font,222,worker(),badge());
         g.pose().popPose();
         if(page==workerTab){
             inset(g,x+9,y+58,79,116);
