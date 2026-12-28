@@ -2,6 +2,18 @@
 
 ## Resume here
 
+2026-12-28 • development • 2fe83454 • 0.1.50
+
+Use this checkpoint to resume the MAD suite. Workshop should pull development. Current test versions are Core 0.1.50, Farming 0.7.208, Logistics 0.1.107, Guardians 0.1.26, Mining 0.7.67 and Utilities 0.6.14. Check installed versions in Workshop before assuming these changes have been played.
+
+The current focus is worker shopping lists. Read Logistics and Guardians HANDOFF.md first for the Hazel test. WorkerDemand and WorkerOrders provide shared arithmetic and review hooks. Logistics owns physical paper balances, inbox credit, follow-ups and board merging. Keep Logistics optional. Preserve shared snow navigation, walking pace during leisure and the Cow Barn controller design.
+
+Next in game, test the partial delivery scenario in Logistics with the updated Farming and Guardians jars.
+
+GitHub build passed at the code commit above. Workshop installation and live gameplay remain unverified. The shared Gradle check validates directly referenced model textures during check and jar builds.
+
+## Earlier checkpoints
+
 Validate model textures on check and jar builds. Verify with Workshop.
 
 0.1.50 • Keep idle workers at walking pace, choose outdoor stops and pause 10–30 seconds. Test four upgrades and recall during a pause.
