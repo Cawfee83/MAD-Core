@@ -2,6 +2,9 @@
 
 ## Resume here
 
+0.1.47 • Include worker homes such as the pigsty and farmstead regardless of block ID. Test in Workshop after CI.
+
+
 0.1.47 • Allow space for wool mode beside search and keep compact tabs readable. Test in Workshop after CI.
 
 

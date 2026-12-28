@@ -57,7 +57,10 @@ public final class TownWalk {
                 var p=e.getBlockPos();
                 if(e.isRemoved()||p.equals(home)||!p.closerThan(home,48)||p.closerThan(from,5)||!p.closerThan(from,48))continue;
                 var key=BuiltInRegistries.BLOCK.getKey(e.getBlockState().getBlock());
-                if(key.getNamespace().startsWith("mad_")&&key.getPath().contains("controller")&&world.random.nextInt(++n)==0)pick=p;
+                boolean workplace=e instanceof com.cawfee83.mad_core.inventory.InventoryHome
+                    ||key.getNamespace().equals("mad_logistics")&&(key.getPath().equals("warehouse")||key.getPath().equals("warehouse_controller"))
+                    ||key.getNamespace().equals("mad_guardians")&&key.getPath().contains("controller");
+                if(workplace&&world.random.nextInt(++n)==0)pick=p;
             }
         }
         return pick==null&&away?home:pick;
