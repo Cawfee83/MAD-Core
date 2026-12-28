@@ -19,3 +19,5 @@ Use the repository wrapper and the JDK in its build workflow. Run `bash gradlew 
 
 - Apply a 32-unit balance twice during a single review. Credit inbox stock and prior orders once per snapshot.
 - Walk through snow layers at a chunk boundary with upgrades. Pause at unloaded terrain and resume without teleporting or forcing chunks.
+
+MailboxAccess is exercised downstream by MAD-Logistics order lab against the matching Core JAR. Check all snow depths, blocked headroom and flood rejection after changing standing positions. Verify real NPC approach separately.

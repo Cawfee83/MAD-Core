@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
@@ -22,7 +23,18 @@ public final class MailboxAccess {
         for(int dy=0;dy>=-1;dy--){
             var feet=front.offset(0,dy,0);
             if(!level.getFluidState(feet).isEmpty()||!level.getFluidState(feet.above()).isEmpty())continue;
-            if(!level.getBlockState(feet).getCollisionShape(level,feet).isEmpty()
+            var ground=level.getBlockState(feet);
+            if(ground.is(Blocks.SNOW)){
+                // Navigation targets an integer block. Center on the nearest Y
+                // to the actual surface so align() can still reach the envelope.
+                var shape=ground.getCollisionShape(level,feet);
+                double height=shape.isEmpty()?0:shape.max(Direction.Axis.Y);
+                if(!level.getBlockState(feet.above()).getCollisionShape(level,feet.above()).isEmpty())continue;
+                if(height>0&&(!level.getFluidState(feet.above(2)).isEmpty()
+                    ||!level.getBlockState(feet.above(2)).getCollisionShape(level,feet.above(2)).isEmpty()))continue;
+                if(height>0)return height>.5?feet.above():feet;
+                // One layer has no collision. Validate the support below it.
+            }else if(!ground.getCollisionShape(level,feet).isEmpty()
                 ||!level.getBlockState(feet.above()).getCollisionShape(level,feet.above()).isEmpty())continue;
             var floor=level.getBlockState(feet.below()).getCollisionShape(level,feet.below());
             if(!floor.isEmpty()&&floor.max(Direction.Axis.Y)>=.5&&floor.max(Direction.Axis.Y)<=1)return feet;
