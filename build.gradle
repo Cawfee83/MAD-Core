@@ -51,3 +51,5 @@ tasks.named('processResources').configure {
         expand(mod_version: releaseVersion)
     }
 }
+
+apply from: 'gradle/verify-mad-textures.gradle'
