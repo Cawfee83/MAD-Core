@@ -2,6 +2,8 @@
 
 ## Resume here
 
+0.1.50 • Keep idle workers at walking pace, choose outdoor stops and pause 10–30 seconds. Test four upgrades and recall during a pause.
+
 0.1.49 • Support the Caretaker two-tab layout in the shared controller tab strip. Check the overview at GUI scale 2 after CI.
 
 0.1.49 • Standardize controller overview panels, statistics, meter and job status on Cow Barn. Check the overview at GUI scale 2 after CI.
