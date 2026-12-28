@@ -1,5 +1,10 @@
 # MAD Core live handoff
 
+## QA checkpoint · 2026-12-28 · development
+
+Use QA.md for autonomous review and regression checks. First suite exercise covers Hazel in Guardians 0.1.27 and Logistics 0.1.109. No gameplay changes here. Next check — Walk through snow layers at a chunk boundary with upgrades. Pause at unloaded terrain and resume without teleporting or forcing chunks. See CI for the exact commit result. Live play pending.
+
+
 ## Resume here
 
 2026-12-28 • development • 2fe83454 • 0.1.50

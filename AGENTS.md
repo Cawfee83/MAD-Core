@@ -19,3 +19,9 @@ Core owns WorkerPack and CargoScreen. Keep client registration client-only, use 
 Keep item tooltips and mouse-over help consistent across controllers, tabs, fields, icons, construction kits and other menus. Use yellow for purpose, aqua for the next action, gray for useful details and red for warnings. Include only the lines the player needs right now. Keep the item name and custom lore intact. Use short, plain language and the exact control names. Explain important defaults, limits and irreversible actions before the click. Skip repeated labels, translation keys, developer notes, redundant game-mode labels and unrelated upgrade instructions. Keep technical detail in Diagnostics.
 
 Keep construction deposits, refunds and upgrade installation consistent with the actual controls.
+
+## MAD development and QA
+
+Read HANDOFF.md and QA.md before changing behavior. Work on development. Treat the current request and current source as authoritative. Inspect the equivalent feature in the other MAD development branches and the Core contracts. State the outcome and observable acceptance criteria. Implement, challenge your implementation, run checks, repair failures and repeat. Use established behavior to decide routine details. Ask only when a meaningful gameplay or compatibility choice remains ambiguous, permission is needed or a concrete blocker cannot be resolved.
+
+Leave a regression test for each reproducible defect. Review the final diff independently against the original goal, including related workers. Update HANDOFF.md with evidence, residual risks and the next useful check. Distinguish source review, JVM checks, server GameTests and player observations. Never claim a scenario passed solely because the JAR built.
