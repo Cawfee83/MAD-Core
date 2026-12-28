@@ -2,6 +2,9 @@
 
 ## Resume here
 
+0.1.48 • Share snow-aware ground navigation and corner alignment across MAD workers. Test in Workshop after CI.
+
+
 0.1.47 • Include worker homes such as the pigsty and farmstead regardless of block ID. Test in Workshop after CI.
 
 
