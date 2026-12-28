@@ -59,12 +59,9 @@ public abstract class MadControllerScreen<M extends AbstractContainerMenu> exten
             button.active=i!=page;
             buttons.add(button);
         }
-        var portrait=addRenderableWidget(new Button(leftPos+8,topPos+189,26,26,Component.literal("Worker"),
+        var portrait=addRenderableWidget(new Button(leftPos+15,topPos+198,179,20,Component.literal("Worker"),
             b->select(workerTab),supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partial){
-                int x=getX(),y=getY();
-                box(g,x,y,26,26,isHoveredOrFocused()?GOLD:0xff946639,0xff513218,INK);
-                face(g,skin(),x+3,y+3,20);
             }
         });
         portrait.setTooltip(hint("Worker details","Click to open the Worker tab."));
@@ -74,14 +71,11 @@ public abstract class MadControllerScreen<M extends AbstractContainerMenu> exten
         int x=leftPos,y=topPos;
         g.fill(x-1,y-1,x+317,y+223,INK);
         Dashboard.frame(g,x,y,316,222);
-        wood(g,x,y+184,316,38);
         g.pose().pushPose();g.pose().translate(x,y,0);
         Dashboard.heading(g,font,Dashboard.Icon.HOME,title.getString(),powered(),316);
+        g.pose().translate(8,0,0);
+        Dashboard.footer(g,font,198,worker(),badge());
         g.pose().popPose();
-        line(g,font,worker(),x+41,y+192,166,GOLD);
-        line(g,font,activity(),x+41,y+204,166,TEXT);
-        inset(g,x+212,y+192,96,22);
-        g.drawCenteredString(font,font.plainSubstrByWidth(badge(),86),x+260,y+199,powered()?GOLD:RED);
         if(page==workerTab){
             inset(g,x+9,y+58,79,116);
             LivingEntity entity=resident();

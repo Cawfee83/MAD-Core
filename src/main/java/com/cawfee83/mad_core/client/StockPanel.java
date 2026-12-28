@@ -25,6 +25,7 @@ public abstract class StockPanel<T> {
     protected boolean locked(T row,int column){return false;}
     protected String message(){return "";}
     protected boolean grouped(T row){return false;}
+    protected double progress(T row,Entry e){return (double)e.total()/e.goal();}
     protected String noGoal(){return "Unlimited";}
     protected String goalHelp(){return "Below 1 sets Unlimited.";}
     private final int x,y,max;
@@ -65,7 +66,7 @@ public abstract class StockPanel<T> {
         for(int i=0;i<count();i++){
             if(Math.abs(my-centerY(i))>11)continue;
             T row=filtered.get(offset+i);Entry e=describe(row);
-            if(click&&e.toggle()>=0&&mx>=x+270&&mx<x+290&&Math.abs(my-centerY(i))<10){
+            if(click&&e.toggle()>=0&&mx>=x+8&&mx<x+32&&Math.abs(my-centerY(i))<10){
                 if(!locked(row,2))change(row,2,1-e.toggle());
                 return true;
             }
@@ -101,7 +102,12 @@ public abstract class StockPanel<T> {
         g.fill(x+139,y+52,x+142,y+56,0xff211710);
         g.fill(x+135,y+55,x+146,y+62,GOLD);
         g.fill(x+140,y+57,x+141,y+60,INK);
-        for(int j=5;j>=1;j-=2)g.fill(x+204-j,y+56-j,x+205+j,y+57+j,j%2==1?0xffdb583f:TEXT);
+        // Alternating concentric rings, with a solid red center.
+        for(int u=-6;u<=6;u++)for(int v=-6;v<=6;v++){
+            int d=u*u+v*v;
+            if(d<=40)g.fill(x+204+u,y+56+v,x+205+u,y+57+v,
+                d<=2||d>=7&&d<=16||d>=26?0xffef493b:0xfffff5df);
+        }
         center(g,"%",x+265,y+56,42,GOLD);
     }
     /** Call after the container's translated label pass. */
@@ -138,17 +144,15 @@ public abstract class StockPanel<T> {
                 center(g,label,(a+b)/2,cy,b-a-1,busy?GOLD:TEXT);
                 if(over&&mx>=arrowX(c)&&mx<b)hint=font.width(label)>b-a-1?HEAD[3+c]+" "+label:"Click or scroll 1 | Shift 8";
             }
-            boolean toggle=e.toggle()>=0;
-            if(e.goal()>0&&grouped(row))center(g,"Each",x+(toggle?254:265),cy,28,GOLD);else if(e.goal()>0){
-                double ratio=Math.min(1.0,(double)e.total()/e.goal());
+            if(e.goal()>0){
+                double ratio=Math.min(1.0,Math.max(0,progress(row,e)));
                 int color=ratio>=1?GREEN:0xffeda247;
-                center(g,(int)(100*ratio)+"%",x+(toggle?254:265),cy-5,toggle?30:49,color);
-                meter(g,x+242,cy+1,toggle?26:45,9,ratio,color);
-            }
-            if(toggle){
-                box(g,x+272,cy-8,16,16,0xff987c57,INK,e.toggle()==1?0xff31641c:0xff413529);
-                center(g,e.toggle()==1?"✓":"–",x+280,cy,14,TEXT);
-                if(over&&mx>=x+270&&mx<x+290)hint=e.switchLabel()+(e.toggle()==1?" ON":" OFF");
+                center(g,(int)(100*ratio)+"%",x+265,cy-5,49,color);
+                meter(g,x+242,cy+1,45,9,ratio,color);
+            }else if(e.goal()!=UNAVAILABLE)center(g,"—",x+265,cy,45,MUTED);
+            if(e.toggle()>=0){
+                g.fill(x+10,cy+9,x+30,cy+11,e.toggle()==1?GREEN:RED);
+                if(over&&mx>=x+8&&mx<x+32)tip.add(Component.literal(e.switchLabel()+(e.toggle()==1?" ON":" OFF")+" • Click icon to toggle"));
             }
         }
         for(int dx:EDGE)g.fill(x+dx,y+48,x+dx+1,y+194,0xff624329);

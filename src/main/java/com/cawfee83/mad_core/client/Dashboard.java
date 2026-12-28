@@ -64,7 +64,7 @@ public final class Dashboard {
     public static Icon symbol(String label){
         return switch(label){
             case "Overview","Edit Home Zone"->Icon.HOME;
-            case "Zones","Levels"->Icon.FENCE;
+            case "Zones"->Icon.FENCE;case "Levels"->Icon.PICK;case "Advanced"->Icon.SCAN;
             case "Stock","Stats"->Icon.STOCK;
             case "Upgrades","Adv.","Remove Speed Upgrade"->Icon.GEAR;
             case "Worker","Couriers"->Icon.PERSON;
@@ -76,6 +76,12 @@ public final class Dashboard {
         };
     }
     public static Key tab(int x,int y,int i,int count,String label,Runnable run){
+        if(count==7){
+            Key key=new Key(x+4+i*42,y+23,41,20,label,symbol(label),true,run);
+            key.iconOnly=true;
+            key.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(label)));
+            return key;
+        }
         int[] edges=switch(count){
             case 4->new int[]{4,78,151,224,297};
             case 5->new int[]{4,68,121,173,239,297};
@@ -84,21 +90,27 @@ public final class Dashboard {
         };
         return new Key(x+edges[i],y+23,edges[i+1]-edges[i]-1,20,label,symbol(label),true,run);
     }
+    public static void preview(GuiGraphics g,int x,int y,int mx,int my,int id){
+        inset(g,x+8,y+54,79,118);
+        var client=Minecraft.getInstance();
+        if(client.level!=null&&id!=0&&client.level.getEntity(id) instanceof net.minecraft.world.entity.LivingEntity entity&&entity.isAlive()&&!entity.isSleeping()){
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(
+                g,x+11,y+57,x+84,y+169,46,.0625f,mx,my,entity);
+        }else line(g,client.font,id==0?"Off duty":"Away / rest",x+14,y+109,68,MUTED);
+    }
     public static void worker(GuiGraphics g,Font f,WorkerPortrait.Look look,String name,String activity,String job,net.minecraft.world.item.Item icon){
-        WorkerCard.draw(g,f,8,49,284,30,look,name,activity,TEXT);
         var level=Minecraft.getInstance().level;
         long time=level==null?0:level.getDayTime()%24000;
         int shift=time<12200?0:time<15000?1:2;
-        g.pose().pushPose();g.pose().translate(-90,3,0);
+        line(g,f,"DAILY SCHEDULE",99,61,185,ORANGE);
+        g.pose().pushPose();g.pose().translate(-10,0,0);
         var items=new net.minecraft.world.item.Item[]{icon,net.minecraft.world.item.Items.BOOK,net.minecraft.world.item.Items.RED_BED};
         String[] times={"06:00","18:12","21:00"},tasks={job,"Rest at home","Sleep"};
         for(int i=0;i<3;i++)scheduleRow(g,f,new net.minecraft.world.item.ItemStack(items[i]),i,times[i],tasks[i],shift);
         g.pose().popPose();
-        line(g,f,"DAILY",223,94,65,ORANGE);
-        line(g,f,"SCHEDULE",223,106,65,ORANGE);
         int start=shift==0?0:shift==1?12200:15000;
-        meter(g,8,166,284,9,(time-start)/(double)((shift==0?12200:shift==1?15000:24000)-start),ORANGE);
-        line(g,f,"Worker name",10,183,200,MUTED);
+        meter(g,89,161,205,9,(time-start)/(double)((shift==0?12200:shift==1?15000:24000)-start),ORANGE);
+        line(g,f,activity,9,180,281,TEXT);
     }
     public static void segments(GuiGraphics g,int x,int y,int n,int count,int pitch){
         for(int i=0;i<count;i++){
@@ -124,7 +136,7 @@ public final class Dashboard {
     }
     public static final class Key extends Button {
         private final Icon icon;
-        private final boolean tab;
+        private final boolean tab; private boolean iconOnly;
         public Key(int x,int y,int width,int height,String label,Icon icon,boolean tab,Runnable run){
             super(x,y,width,height,Component.literal(label),b->run.run(),DEFAULT_NARRATION);
             this.icon=icon;this.tab=tab;
@@ -139,6 +151,7 @@ public final class Dashboard {
             int bg=selected?0xffe77a18:enable?0xff214812:disable?0xff721d13:hot?0xff594933:tab?0xff30271e:0xff453c32;
             int fg=selected?INK:!active?MUTED:enable?GREEN:disable?RED:TEXT;
             box(g,x,y,width,height,edge,0xff291a11,bg);
+            if(iconOnly&&icon!=null){icon.draw(g,x+width/2-4,mid);return;}
             int colon=s.indexOf(": ");
             if(colon>=0&&(s.endsWith(": ON")||s.endsWith(": OFF"))){
                 boolean on=s.endsWith(": ON");
@@ -154,15 +167,15 @@ public final class Dashboard {
                 line(g,f,value,x+width-5-f.width(value),mid,20,on?GREEN:MUTED);
                 return;
             }
-            int pad=icon==null?0:12;
+            int pad=icon==null||tab&&width<55&&f.width(s)+16>width?0:12;
             if(tab&&f.width(s)+pad+4>width){
                 float scale=Math.min(1f,(width-pad-4f)/Math.max(1,f.width(s)));
-                if(icon!=null)icon.draw(g,x+2,mid-1);
+                if(pad>0)icon.draw(g,x+2,mid-1);
                 g.pose().pushPose();g.pose().translate(x+pad+2,mid+(1-scale)*4,0);
                 g.pose().scale(scale,scale,1);g.drawString(f,s,0,0,fg,false);g.pose().popPose();return;
             }
             int left=x+Math.max(2,(width-f.width(s)-pad)/2);
-            if(icon!=null)icon.draw(g,left,mid-1);
+            if(pad>0)icon.draw(g,left,mid-1);
             line(g,f,s,left+pad,mid,x+width-left-pad-2,fg);
         }
     }
