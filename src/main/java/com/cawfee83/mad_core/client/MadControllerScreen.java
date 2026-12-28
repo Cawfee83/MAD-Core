@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import static com.cawfee83.mad_core.client.ControllerUi.*;
 
-/** Opt-in shell. Body coordinates are local, x=10..305, y=56..180. */
+/** Opt-in shell. Body coordinates are local to the 300 by 246 controller. */
 public abstract class MadControllerScreen<M extends AbstractContainerMenu> extends AbstractContainerScreen<M> {
     public record Tab(String label,ItemStack icon) {}
     private final List<Dashboard.Key> buttons=new ArrayList<>();

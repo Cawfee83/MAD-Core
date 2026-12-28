@@ -103,10 +103,12 @@ public final class Dashboard {
             return key;
         }
         int[] edges=switch(count){
+            case 2->new int[]{4,151,297};
+            case 3->new int[]{4,102,200,297};
             case 4->new int[]{4,78,151,224,297};
             case 5->new int[]{4,68,121,173,239,297};
             case 6->new int[]{4,58,104,147,201,249,297};
-            default->throw new IllegalArgumentException("Expected 4 to 6 tabs");
+            default->throw new IllegalArgumentException("Expected 2 to 7 tabs");
         };
         return new Key(x+edges[i],y+23,edges[i+1]-edges[i]-1,20,label,symbol(label),true,run);
     }
