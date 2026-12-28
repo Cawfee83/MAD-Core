@@ -85,7 +85,7 @@ public final class Dashboard {
         int[] edges=switch(count){
             case 4->new int[]{4,78,151,224,297};
             case 5->new int[]{4,68,121,173,239,297};
-            case 6->new int[]{4,59,106,150,208,256,297};
+            case 6->new int[]{4,58,104,147,201,249,297};
             default->throw new IllegalArgumentException("Expected 4 to 6 tabs");
         };
         return new Key(x+edges[i],y+23,edges[i+1]-edges[i]-1,20,label,symbol(label),true,run);
@@ -167,7 +167,7 @@ public final class Dashboard {
                 line(g,f,value,x+width-5-f.width(value),mid,20,on?GREEN:MUTED);
                 return;
             }
-            int pad=icon==null||tab&&width<55&&f.width(s)+16>width?0:12;
+            int pad=icon==null||tab&&f.width(s)+16>width?0:12;
             if(tab&&f.width(s)+pad+4>width){
                 float scale=Math.min(1f,(width-pad-4f)/Math.max(1,f.width(s)));
                 if(pad>0)icon.draw(g,x+2,mid-1);

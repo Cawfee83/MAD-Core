@@ -24,7 +24,7 @@ public abstract class StockPanel<T> {
     protected abstract void change(T row,int column,int value);
     protected boolean locked(T row,int column){return false;}
     protected String message(){return "";}
-    protected boolean grouped(T row){return false;}
+    protected int messageEnd(){return 286;}
     protected double progress(T row,Entry e){return (double)e.total()/e.goal();}
     protected String noGoal(){return "Unlimited";}
     protected String goalHelp(){return "Below 1 sets Unlimited.";}
@@ -162,7 +162,7 @@ public abstract class StockPanel<T> {
         }
         String msg=message();
         if(msg.isEmpty()||msg.equals("Saved"))msg=!hint.isEmpty()?hint:filtered.isEmpty()?"No matching items":msg.isEmpty()?"Shift adjusts by 8":msg;
-        center(g,msg,x+205,y+207,162,msg.equals("Saved")?GREEN:GOLD);
+        center(g,msg,x+(124+messageEnd())/2,y+207,messageEnd()-124,msg.equals("Saved")?GREEN:GOLD);
         return tip;
     }
     public final void background(GuiGraphics g){

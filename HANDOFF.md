@@ -2,6 +2,9 @@
 
 ## Resume here
 
+0.1.47 • Allow space for wool mode beside search and keep compact tabs readable. Test in Workshop after CI.
+
+
 0.1.47 • Shared live previews, compact tabs, stock meters, caretaker footer and loaded-town walking. Test in Workshop after CI.
 
 
